@@ -8,161 +8,410 @@
   :root{
     --paper:#f6eed8; --paper2:#fffaf0; --ink:#2c2117; --muted:#6f5d4a;
     --red:#b23a2a; --red-dark:#8e2b1f; --green:#3f6b4f; --amber:#b97a1e;
-    --line:#d8c8a4; --counter:#8a5a35;
+    --pen:#2e4a7a; --line:#d8c8a4; --counter:#8a5a35;
+    --hand:"DFKai-SB","BiauKai","KaiTi","Noto Serif TC","Songti TC",serif;
   }
   *{box-sizing:border-box}
   html{scroll-behavior:smooth}
   body{
-    margin:0; color:var(--ink);
+    margin:0; color:var(--ink); line-height:1.65;
     font-family:"PingFang TC","Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif;
-    background:
-      repeating-linear-gradient(0deg, transparent 0 31px, rgba(160,130,80,.10) 31px 32px),
-      var(--paper);
-    line-height:1.65;
+    background-color:#e9dab9;
+    background-image:
+      radial-gradient(rgba(120,90,50,.16) 1px, transparent 1.4px),
+      radial-gradient(rgba(255,252,240,.5) 1px, transparent 1.4px),
+      repeating-linear-gradient(0deg, transparent 0 31px, rgba(160,130,80,.12) 31px 32px);
+    background-size:23px 23px, 31px 31px, auto;
+    background-position:0 0, 9px 13px, 0 0;
   }
-  .wrap{max-width:980px;margin:0 auto;padding:18px 16px 64px}
+  .wrap{max-width:1020px;margin:0 auto;padding:18px 16px 64px;position:relative}
   h1,h2,h3{font-family:"Noto Serif TC","Songti TC","PMingLiU",serif;line-height:1.25}
+  ::selection{background:#e8c9a0}
+  button:focus-visible,input:focus-visible{outline:3px dashed var(--red);outline-offset:2px}
+
+  /* 膠帶：半透明、邊緣撕得不齊 */
+  .taped{position:relative}
+  .taped:before{
+    content:"";position:absolute;top:-13px;left:50%;width:110px;height:26px;z-index:3;
+    transform:translateX(-50%) rotate(-2.5deg);
+    background:rgba(232,214,150,.72);
+    clip-path:polygon(2% 8%,97% 0,100% 88%,95% 100%,4% 96%,0 20%);
+    box-shadow:0 1px 2px rgba(60,40,20,.18);
+  }
+  .taped.tape-left:before{left:64px;transform:rotate(-38deg)}
+  .taped.tape-right:before{left:auto;right:-24px;transform:rotate(34deg)}
+
   /* ---------- 招牌 ---------- */
   .sign{
     border:3px double var(--ink); background:var(--paper2);
-    padding:26px 22px 20px; text-align:center; position:relative; margin-top:10px;
+    padding:30px 22px 22px; text-align:center; position:relative; margin-top:22px;
+    box-shadow:5px 6px 0 rgba(70,48,25,.25);
+  }
+  .sign:after{ /* 油漬 */
+    content:"";position:absolute;left:-30px;bottom:-24px;width:170px;height:110px;pointer-events:none;
+    background:radial-gradient(ellipse at center, rgba(176,132,52,.20), rgba(176,132,52,.07) 55%, transparent 72%);
+    transform:rotate(-14deg);
   }
   .sign .small{letter-spacing:.35em;font-size:13px;color:var(--muted)}
-  .sign h1{font-size:clamp(38px,9vw,64px);margin:6px 0 2px;letter-spacing:.08em}
+  .sign h1{
+    font-size:clamp(42px,10vw,70px);margin:6px 0 2px;letter-spacing:.1em;
+    text-shadow:2.5px 2.5px 0 rgba(178,58,42,.32), -1.5px 0 0 rgba(46,74,122,.22);
+  }
   .sign .en{font-family:Georgia,serif;font-style:italic;font-size:clamp(16px,4vw,22px);color:var(--red-dark)}
-  .sign p{max-width:640px;margin:14px auto 4px;font-size:17px}
+  .sign p{max-width:660px;margin:14px auto 4px;font-size:17px}
   .stamp{
-    position:absolute;right:14px;top:14px;color:var(--red);border:2px solid var(--red);
+    position:absolute;right:14px;top:14px;color:var(--red);border:2.5px solid var(--red);
     padding:2px 8px;font-weight:700;transform:rotate(7deg);font-size:14px;letter-spacing:.2em;
-    background:rgba(255,250,240,.7);
+    background:rgba(255,250,240,.65);border-radius:3px;
+    text-shadow:1px 0 0 rgba(178,58,42,.4);
   }
-  .howto{
-    display:flex;gap:0;flex-wrap:wrap;margin-top:18px;border:1.5px solid var(--ink);background:var(--paper2);
+  .sound-row{display:flex;justify-content:flex-end;margin-top:10px}
+  .sound-row button{font-size:13.5px;padding:5px 12px}
+
+  /* 開場勾子：一則一星評論 */
+  .hook{
+    max-width:560px;margin:26px auto 0;background:#fffdf6;border:1.5px solid var(--ink);
+    padding:18px 22px 14px;transform:rotate(-1.1deg);position:relative;
+    box-shadow:4px 5px 0 rgba(70,48,25,.22);
+    background-image:repeating-linear-gradient(0deg,transparent 0 27px,rgba(140,160,190,.28) 27px 28px);
   }
-  .howto div{flex:1 1 200px;padding:12px 16px;border-right:1px dashed var(--line)}
-  .howto div:last-child{border-right:none}
+  .hook .who{font-size:13.5px;color:var(--muted)}
+  .hook .stars svg{width:20px;height:20px}
+  .hook .text{font-family:var(--hand);font-size:22px;line-height:1.55;margin:6px 0 4px}
+  .hook .when{font-size:13px;color:var(--muted);text-align:right}
+  .hook-caption{max-width:620px;margin:18px auto 0;text-align:center;font-size:17px}
+  .hook-caption b{color:var(--red-dark)}
+  .circled{
+    display:inline-block;padding:0 10px;border:2.5px solid var(--red);
+    border-radius:48% 52% 55% 45%/62% 58% 42% 38%;transform:rotate(-2deg);
+  }
+
+  .howto{display:flex;flex-wrap:wrap;margin-top:24px;gap:14px}
+  .howto div{
+    flex:1 1 210px;background:var(--paper2);border:1.5px solid var(--ink);padding:14px 16px;
+    box-shadow:3px 4px 0 rgba(70,48,25,.2);position:relative;
+  }
+  .howto div:nth-child(1){transform:rotate(-.7deg)}
+  .howto div:nth-child(2){transform:rotate(.5deg)}
+  .howto div:nth-child(3){transform:rotate(-.4deg)}
   .howto b{color:var(--red-dark)}
+
   /* ---------- 區塊 ---------- */
-  section{margin-top:44px}
+  section{margin-top:52px}
   .sec-head{display:flex;align-items:baseline;gap:12px;border-bottom:2.5px solid var(--ink);padding-bottom:6px;flex-wrap:wrap}
   .sec-head .no{
     background:var(--ink);color:var(--paper);font-family:Georgia,serif;
-    padding:1px 10px;font-size:15px;transform:rotate(-2deg);
+    padding:1px 10px;font-size:15px;transform:rotate(-2deg);box-shadow:2px 2px 0 rgba(70,48,25,.35);
   }
   .sec-head h2{margin:0;font-size:clamp(24px,5.5vw,32px)}
   .sec-head .en{font-family:Georgia,serif;font-style:italic;color:var(--muted)}
   .note{color:var(--muted);font-size:14.5px}
   button{
     font:inherit;cursor:pointer;border:1.5px solid var(--ink);background:var(--paper2);
-    color:var(--ink);padding:9px 18px;font-weight:700;
+    color:var(--ink);padding:9px 18px;font-weight:700;min-height:44px;
+    box-shadow:3px 3px 0 rgba(44,33,23,.85);
+    transition:transform .06s ease, box-shadow .06s ease, background .15s ease;
   }
   button:hover{background:#f1e3c2}
-  button:active{transform:translateY(1px)}
+  button:active{transform:translate(2px,2px);box-shadow:1px 1px 0 rgba(44,33,23,.85)}
   button.primary{background:var(--red);border-color:var(--red-dark);color:#fff7e8;font-size:18px;padding:12px 28px;letter-spacing:.1em}
   button.primary:hover{background:var(--red-dark)}
-  button:disabled{opacity:.45;cursor:default;transform:none}
-  button.preset{font-weight:400;font-size:14.5px;padding:6px 12px}
+  button:disabled{opacity:.45;cursor:default}
+  button.preset{font-weight:400;font-size:14.5px;padding:6px 12px;min-height:40px}
   button.preset.on{background:var(--ink);color:var(--paper)}
+
   /* ---------- 猜猜看 ---------- */
-  .guess{background:var(--paper2);border:1.5px solid var(--ink);padding:20px 22px}
+  .guess{background:var(--paper2);border:1.5px solid var(--ink);padding:22px;box-shadow:4px 5px 0 rgba(70,48,25,.2)}
   .guess .big{font-size:20px;margin:0 0 4px}
   .guess-out{font-family:Georgia,serif;font-size:44px;color:var(--red-dark);min-width:110px;text-align:center}
   .row{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
-  input[type=range]{-webkit-appearance:none;appearance:none;height:4px;background:var(--line);outline:none;flex:1;min-width:140px}
-  input[type=range]::-webkit-slider-thumb{
-    -webkit-appearance:none;appearance:none;width:26px;height:26px;border-radius:50%;
-    background:var(--paper2);border:2.5px solid var(--red);cursor:pointer;
+  input[type=range]{
+    -webkit-appearance:none;appearance:none;height:26px;flex:1;min-width:140px;cursor:pointer;
+    background:repeating-linear-gradient(90deg,var(--ink) 0 7px,transparent 7px 13px) center/100% 2.5px no-repeat;
   }
-  input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:var(--paper2);border:2.5px solid var(--red);cursor:pointer}
+  input[type=range]::-webkit-slider-thumb{
+    -webkit-appearance:none;appearance:none;width:30px;height:30px;border-radius:50%;
+    background:radial-gradient(circle at center,var(--red) 0 5px,var(--paper2) 6px);
+    border:2.5px solid var(--red);cursor:grab;box-shadow:2px 2px 0 rgba(44,33,23,.5);
+  }
+  input[type=range]::-moz-range-thumb{
+    width:26px;height:26px;border-radius:50%;
+    background:radial-gradient(circle at center,var(--red) 0 5px,var(--paper2) 6px);
+    border:2.5px solid var(--red);cursor:grab;
+  }
   #guessReveal{display:none;margin-top:14px;border-top:1px dashed var(--line);padding-top:12px}
+  #dots{display:grid;grid-template-columns:repeat(20,1fr);gap:5px;max-width:560px;margin:14px 0 6px}
+  @media(max-width:560px){#dots{grid-template-columns:repeat(10,1fr)}}
+  #dots i{width:100%;aspect-ratio:1;border-radius:50%;background:#d9cba6;display:block}
+  #dots i.on{animation:dotpop .3s ease both}
+  @keyframes dotpop{from{transform:scale(.2);opacity:0}to{transform:scale(1);opacity:1}}
+  .legend{display:flex;gap:18px;flex-wrap:wrap;font-size:14.5px}
+  .legend i{display:inline-block;width:13px;height:13px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+
   /* ---------- 模擬 ---------- */
-  .sim{display:grid;grid-template-columns:320px 1fr;gap:22px;margin-top:18px}
-  @media(max-width:760px){.sim{grid-template-columns:1fr}}
-  .panel{background:var(--paper2);border:1.5px solid var(--ink);padding:18px}
+  .sim{display:grid;grid-template-columns:330px 1fr;gap:22px;margin-top:18px;align-items:start}
+  @media(max-width:800px){.sim{grid-template-columns:1fr}}
+  .panel{
+    background:var(--paper2);border:1.5px solid var(--ink);padding:20px 18px;position:relative;
+    box-shadow:4px 5px 0 rgba(70,48,25,.2);
+    background-image:repeating-linear-gradient(0deg,transparent 0 31px,rgba(160,130,80,.10) 31px 32px);
+  }
   .panel h3{margin:0 0 4px;font-size:20px}
-  .ctl{margin:18px 0}
+  .ctl{margin:20px 0}
   .ctl label{display:flex;justify-content:space-between;font-weight:700;font-size:15.5px}
   .ctl label output{font-family:Georgia,serif;color:var(--red-dark);font-size:17px}
   .ctl .hint{font-size:13px;color:var(--muted);margin-top:2px}
-  .ctl .ends{display:flex;justify-content:space-between;font-size:12px;color:var(--muted)}
+  .ctl .ends{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);gap:8px}
   .presets{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 4px}
+  .split{margin-top:20px;border-top:1.5px dashed var(--line);padding-top:12px}
+  .split .t{font-weight:700;font-size:14.5px;margin-bottom:8px}
+  .split-bar{display:flex;height:26px;border:1.5px solid var(--ink);overflow:hidden;background:#efe3c6}
+  .split-bar div{transition:width .35s ease;min-width:0}
+  #splitPrivate{background:repeating-linear-gradient(45deg,var(--green) 0 6px,#35604a 6px 12px)}
+  #splitSilent{background:repeating-linear-gradient(45deg,var(--amber) 0 6px,#a56c17 6px 12px)}
+  #splitOneStar{background:repeating-linear-gradient(45deg,var(--red) 0 6px,#9c3122 6px 12px)}
+  .split-labels{display:flex;justify-content:space-between;font-size:13px;margin-top:6px;gap:6px;flex-wrap:wrap}
+
   /* 店面 */
-  .shop{border:1.5px solid var(--ink);background:linear-gradient(180deg,#fdf6e3 0 62%,#e8d9b4 62% 100%);position:relative;overflow:hidden}
-  .shop-top{display:flex;justify-content:space-between;align-items:flex-start;padding:12px 16px 0;gap:10px;flex-wrap:wrap}
-  .menu-board{border:1.5px solid var(--ink);background:#fffdf6;padding:6px 14px;font-size:14px;line-height:1.5;transform:rotate(-1deg)}
-  .menu-board b{letter-spacing:.3em}
-  .rating-box{text-align:right}
+  .shop{
+    border:1.5px solid var(--ink);position:relative;overflow:hidden;
+    background:linear-gradient(180deg,#fdf6e3 0 60%,#e8d9b4 60% 100%);
+    box-shadow:4px 5px 0 rgba(70,48,25,.2);
+  }
+  .shop:before{ /* 咖啡漬 */
+    content:"";position:absolute;right:26px;top:96px;width:74px;height:74px;border-radius:50%;
+    border:5px solid rgba(140,95,45,.16);pointer-events:none;transform:rotate(8deg);
+  }
+  .shop-top{display:flex;justify-content:space-between;align-items:flex-start;padding:14px 16px 0;gap:10px;flex-wrap:wrap;position:relative;z-index:1}
+  .menu-board{
+    border:1.5px solid var(--ink);background:#fffdf6;padding:8px 16px 10px;transform:rotate(-1.2deg);
+    font-family:var(--hand);font-size:16.5px;line-height:1.55;box-shadow:2px 3px 0 rgba(70,48,25,.25);
+    background-image:repeating-linear-gradient(0deg,transparent 0 25px,rgba(140,160,190,.25) 25px 26px);
+  }
+  .menu-board b{letter-spacing:.35em;font-size:17px}
+  .menu-board .old{text-decoration:line-through wavy var(--red) 2px;color:var(--muted)}
+  .menu-board .new{color:var(--red);font-weight:700}
+  .menu-board .rec{color:var(--red);border:2px solid var(--red);border-radius:48% 52% 55% 45%/62% 58% 42% 38%;padding:0 7px;transform:rotate(-3deg);display:inline-block}
+  .rating-box{text-align:right;background:rgba(255,250,240,.75);padding:4px 8px;border:1px dashed var(--line)}
   .rating-box .num{font-family:Georgia,serif;font-size:38px;line-height:1}
   .stars{display:inline-flex;gap:2px;vertical-align:middle}
   .stars svg{width:19px;height:19px}
-  .counter-bar{margin:14px 16px 0;border-top:10px solid var(--counter);border-bottom:3px solid var(--counter);height:14px;background:#a97a4c}
-  .floor{min-height:196px;padding:14px 16px 10px;position:relative}
-  #crowd{display:flex;flex-wrap:wrap;gap:7px 9px;align-content:flex-start;min-height:120px}
-  .person{width:34px;text-align:center;animation:pop .35s ease}
+  .counter-bar{margin:14px 16px 0;border-top:10px solid var(--counter);border-bottom:3px solid var(--counter);height:14px;background:#a97a4c;position:relative;z-index:1}
+  .floor{min-height:150px;padding:14px 16px 6px;position:relative;z-index:1}
+  #crowd{display:flex;flex-wrap:wrap;gap:7px 9px;align-content:flex-start;min-height:104px}
+  .person{width:36px;text-align:center;animation:pop .35s ease}
   .person svg{width:30px;height:38px;display:block;margin:0 auto}
   .person .tag{font-size:10.5px;line-height:1.25;color:var(--muted)}
   @keyframes pop{from{transform:translateY(8px);opacity:0}to{transform:none;opacity:1}}
   .bubble{
     margin:6px 16px 16px;background:#fffdf6;border:1.5px solid var(--ink);padding:10px 14px;
-    min-height:52px;font-size:16px;position:relative;
+    min-height:52px;font-size:16px;position:relative;z-index:1;
   }
   .bubble:before{content:"";position:absolute;top:-9px;left:34px;width:14px;height:14px;background:#fffdf6;border-left:1.5px solid var(--ink);border-top:1.5px solid var(--ink);transform:rotate(45deg)}
   .bubble .who{font-weight:700}
   .bubble .act{font-weight:700}
   .act-private{color:var(--green)} .act-silent{color:var(--amber)} .act-onestar{color:var(--red)} .act-happy{color:var(--muted)}
-  /* 計數與收據 */
-  .tally{display:grid;grid-template-columns:repeat(4,1fr);border:1.5px solid var(--ink);background:var(--paper2);margin-top:16px}
+
+  /* 30 天月曆，紅筆打叉 */
+  .calendar{display:flex;flex-wrap:wrap;gap:4px;margin-top:16px}
+  .calendar i{
+    width:30px;height:30px;border:1px solid var(--line);background:var(--paper2);position:relative;
+    font-style:normal;font-family:Georgia,serif;font-size:13px;color:var(--muted);
+    display:flex;align-items:center;justify-content:center;
+  }
+  @media(max-width:560px){.calendar i{width:calc((100% - 56px)/10);height:28px}}
+  .calendar i.today{border:2.5px solid var(--red);border-radius:48% 52% 55% 45%/62% 58% 42% 38%;color:var(--ink);font-weight:700}
+  .calendar i.done{color:#b7a67f}
+  .calendar i.done:before,.calendar i.done:after{
+    content:"";position:absolute;left:3px;right:3px;top:50%;height:2.5px;background:rgba(178,58,42,.75);border-radius:2px;
+  }
+  .calendar i.done:before{transform:rotate(32deg)}
+  .calendar i.done:after{transform:rotate(-32deg)}
+
+  .tally{display:grid;grid-template-columns:repeat(4,1fr);border:1.5px solid var(--ink);background:var(--paper2);margin-top:16px;box-shadow:3px 4px 0 rgba(70,48,25,.18)}
   @media(max-width:560px){.tally{grid-template-columns:repeat(2,1fr)}}
   .tally div{padding:10px 8px;text-align:center;border-right:1px dashed var(--line)}
   .tally div:last-child{border-right:none}
   .tally .n{font-family:Georgia,serif;font-size:30px;line-height:1.1}
   .tally .t{font-size:13.5px;color:var(--muted)}
+  .controls{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px;align-items:center}
+  .progress{font-family:Georgia,serif;font-size:17px}
+
+  /* 事件公告 */
+  #eventBanner{
+    display:none;margin-top:18px;background:#fff3cf;border:1.5px solid var(--ink);
+    padding:14px 18px;transform:rotate(-.5deg);box-shadow:3px 4px 0 rgba(70,48,25,.22);position:relative;
+  }
+  #eventBanner .tag{color:var(--red);font-weight:700;letter-spacing:.25em;font-size:13px}
+  #eventBanner .txt{font-size:16.5px;margin-top:2px}
+
+  /* 月中抉擇 */
+  #decisionCard{
+    display:none;margin-top:22px;background:var(--paper2);border:2.5px solid var(--red);
+    padding:22px;box-shadow:5px 6px 0 rgba(70,48,25,.25);position:relative;
+  }
+  #decisionCard h3{margin:0 0 6px;font-size:24px}
+  #decisionOptions{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:16px}
+  #decisionOptions button{text-align:left;font-weight:400;padding:14px 16px;height:auto}
+  #decisionOptions button b{display:block;font-size:16.5px;margin-bottom:4px}
+  #decisionOptions button .cost{color:var(--red-dark);font-weight:700}
+
+  /* ---------- 評論牆 ---------- */
+  .wall-wrap{margin-top:26px}
+  .wall{
+    display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:14px;
+    background:
+      radial-gradient(rgba(120,90,50,.20) 1px,transparent 1.5px),
+      linear-gradient(180deg,#dcc493,#d2b87e);
+    background-size:19px 19px,auto;
+    border:2px solid #a8843f;padding:18px 14px;
+    box-shadow:inset 0 0 0 3px rgba(255,250,240,.35), 4px 5px 0 rgba(70,48,25,.2);
+  }
+  @media(max-width:820px){.wall{grid-template-columns:1fr}}
+  .wall-col h3{margin:0 0 2px;font-size:18px;text-align:center}
+  .wall-col .sub{text-align:center;font-size:12.5px;color:#5d4a2a;margin-bottom:10px}
+  .wall-list{max-height:430px;overflow-y:auto;padding:8px 4px 4px;scrollbar-width:thin}
+  .wall-empty{font-family:var(--hand);color:#6d5836;text-align:center;padding:18px 8px;font-size:16px}
+  .card{
+    background:#fffdf6;border:1px solid #cbb98d;
+    padding:10px 12px 8px;margin:0 2px 14px;position:relative;
+    box-shadow:2px 3px 4px rgba(70,48,25,.28);
+    background-image:repeating-linear-gradient(0deg,transparent 0 23px,rgba(140,160,190,.22) 23px 24px);
+    animation:cardin .4s ease both;
+  }
+  @keyframes cardin{from{transform:translateY(-14px) rotate(0deg);opacity:0}to{opacity:1}}
+  .card:before{ /* 圖釘 */
+    content:"";position:absolute;top:-7px;left:50%;width:13px;height:13px;border-radius:50%;
+    transform:translateX(-50%);background:var(--red);border:1.5px solid var(--red-dark);
+    box-shadow:1px 2px 2px rgba(0,0,0,.3);z-index:2;
+  }
+  .card .meta{font-size:12px;color:var(--muted);display:flex;justify-content:space-between;gap:8px}
+  .card .stars svg{width:14px;height:14px}
+  .card .txt{font-family:var(--hand);line-height:1.5;margin:3px 0 2px;word-break:break-word;padding-right:36px}
+  .card .mini-stamp{
+    position:absolute;right:8px;bottom:6px;font-size:12px;font-weight:700;letter-spacing:.15em;
+    border:2px solid currentColor;border-radius:50%;width:44px;height:44px;
+    display:flex;align-items:center;justify-content:center;transform:rotate(-12deg);opacity:.85;
+    text-align:center;line-height:1.15;background:rgba(255,253,246,.55);
+  }
+  .card.ghost{opacity:.62;border-style:dashed;background-color:#f3ecd9}
+  .card.ghost:before{background:#9a8a68;border-color:#77683f}
+  .card .more{font-size:12.5px;color:var(--muted)}
+
+  /* 收據紀錄 */
+  details.log{margin-top:18px}
+  details.log summary{cursor:pointer;font-weight:700;padding:8px 2px}
   .receipt{
-    margin-top:16px;background:#fffdf8;border:1.5px solid var(--ink);padding:14px 18px;
+    margin-top:8px;background:#fffdf8;border:1.5px solid var(--ink);padding:14px 18px;
     font-family:"Courier New",monospace;font-size:14px;max-height:190px;overflow-y:auto;
   }
   .receipt .r-head{text-align:center;border-bottom:1px dashed var(--line);padding-bottom:6px;margin-bottom:8px;letter-spacing:.2em}
   .receipt p{margin:3px 0}
-  .controls{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px;align-items:center}
-  .progress{font-family:Georgia,serif;font-size:17px}
-  /* ---------- 結算 ---------- */
-  #result{display:none;margin-top:26px}
-  .verdict{border:2.5px solid var(--red);background:var(--paper2);padding:20px 24px;position:relative}
+
+  /* ---------- 結算收據 ---------- */
+  #result{display:none;margin-top:30px}
+  .settle{
+    max-width:520px;margin:0 auto;background:#fffdf8;border:1.5px solid var(--ink);
+    padding:26px 30px 34px;position:relative;
+    font-family:"Courier New",monospace;
+    box-shadow:5px 7px 0 rgba(70,48,25,.25);
+    animation:print 1.1s steps(26) both;
+  }
+  @keyframes print{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0 0 0 0)}}
+  .settle:after{ /* 鋸齒撕邊 */
+    content:"";position:absolute;left:0;right:0;bottom:-13px;height:13px;
+    background:
+      linear-gradient(45deg,transparent 33.333%,#fffdf8 33.333%,#fffdf8 66.667%,transparent 66.667%),
+      linear-gradient(-45deg,transparent 33.333%,#fffdf8 33.333%,#fffdf8 66.667%,transparent 66.667%);
+    background-size:14px 28px;background-position:0 -14px;
+  }
+  .settle h3{text-align:center;margin:0;font-size:23px;letter-spacing:.3em;font-family:var(--hand)}
+  .settle .shop-name{text-align:center;color:var(--muted);font-size:13px;letter-spacing:.2em}
+  .settle hr{border:none;border-top:1.5px dashed var(--line);margin:14px 0}
+  .sline{display:flex;align-items:baseline;gap:8px;margin:7px 0;font-size:15.5px}
+  .sline .dots{flex:1;border-bottom:2px dotted #c9b586;transform:translateY(-3px)}
+  .sline .v{font-weight:700;white-space:nowrap}
+  .sline.total{font-size:19px}
+  .barcode{
+    height:38px;margin:16px 6px 4px;
+    background:repeating-linear-gradient(90deg,var(--ink) 0 2px,transparent 2px 5px,var(--ink) 5px 6px,transparent 6px 11px,var(--ink) 11px 14px,transparent 14px 17px);
+  }
+  .settle .thanks{text-align:center;font-family:var(--hand);font-size:17px;margin-top:8px}
+  .big-stamp{
+    position:absolute;right:16px;top:64px;width:92px;height:92px;border:3px double var(--red);
+    border-radius:50%;color:var(--red);display:flex;flex-direction:column;align-items:center;justify-content:center;
+    transform:rotate(-13deg);font-weight:700;background:rgba(255,253,248,.5);line-height:1.2;text-align:center;
+    animation:stampin .35s ease .9s both;
+  }
+  @keyframes stampin{from{transform:rotate(-13deg) scale(2.2);opacity:0}to{transform:rotate(-13deg) scale(1);opacity:1}}
+  .big-stamp .n{font-family:Georgia,serif;font-size:27px}
+  .verdict{border:2.5px solid var(--red);background:var(--paper2);padding:20px 24px;position:relative;margin-top:34px;box-shadow:4px 5px 0 rgba(70,48,25,.2)}
   .verdict h3{margin:0 0 6px;font-size:26px}
   .verdict p{margin:6px 0;font-size:17px}
-  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:0;border:1.5px solid var(--ink);background:var(--paper2);margin-top:16px}
-  .stats div{padding:14px;border-right:1px dashed var(--line)}
-  .stats .n{font-family:Georgia,serif;font-size:32px;line-height:1.15}
-  .stats .t{font-size:13.5px;color:var(--muted)}
-  .chart{margin-top:20px;background:var(--paper2);border:1.5px solid var(--ink);padding:18px 20px}
+  .chart{margin-top:20px;background:var(--paper2);border:1.5px solid var(--ink);padding:18px 20px;box-shadow:3px 4px 0 rgba(70,48,25,.18)}
   .chart h3{margin:0 0 12px}
   .bar-row{display:grid;grid-template-columns:110px 1fr 44px;align-items:center;gap:10px;margin:9px 0;font-size:15px}
   .bar-track{height:22px;background:#efe3c6;border:1px solid var(--line)}
   .bar-fill{height:100%;width:0;transition:width .8s ease}
+  #barPrivate{background:repeating-linear-gradient(45deg,var(--green) 0 7px,#35604a 7px 14px)}
+  #barSilent{background:repeating-linear-gradient(45deg,var(--amber) 0 7px,#a56c17 7px 14px)}
+  #barOneStar{background:repeating-linear-gradient(45deg,var(--red) 0 7px,#9c3122 7px 14px)}
   .bar-row .v{font-family:Georgia,serif;text-align:right;font-size:17px}
   canvas#trend{width:100%;height:150px;display:block;margin-top:8px}
+  .challenges{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin-top:14px}
+  .challenge{
+    background:#fffdf6;border:1.5px dashed var(--muted);padding:14px 16px;position:relative;transform:rotate(-.5deg);
+  }
+  .challenge:nth-child(even){transform:rotate(.6deg)}
+  .challenge b{display:block;font-size:16.5px}
+  .challenge .how{font-size:13.5px;color:var(--muted)}
+  .challenge.done{border:1.5px solid var(--green)}
+  .challenge .done-stamp{
+    display:none;position:absolute;right:10px;top:8px;color:var(--green);border:2.5px solid var(--green);
+    border-radius:50%;width:46px;height:46px;align-items:center;justify-content:center;
+    font-weight:700;transform:rotate(-14deg);letter-spacing:.1em;background:rgba(255,253,246,.6);
+  }
+  .challenge.done .done-stamp{display:flex}
   table.compare{width:100%;border-collapse:collapse;margin-top:14px;background:var(--paper2);font-size:14.5px}
-  table.compare th,table.compare td{border:1px solid var(--line);padding:7px 9px;text-align:right}
+  table.compare th,table.compare td{border:1px solid var(--line);padding:7px 9px;text-align:right;white-space:nowrap}
   table.compare th:first-child,table.compare td:first-child{text-align:left}
   table.compare th{background:#f1e3c2}
   .table-scroll{overflow-x:auto}
+
   /* ---------- 公告欄 ---------- */
-  .board{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;margin-top:18px}
-  .notice{background:#fffdf6;border:1.5px solid var(--ink);padding:18px 20px;position:relative}
-  .notice:before{content:"";position:absolute;top:-8px;left:50%;width:14px;height:14px;border-radius:50%;background:var(--red);border:1.5px solid var(--red-dark);transform:translateX(-50%)}
+  .board{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px;margin-top:22px}
+  .notice{background:#fffdf6;border:1.5px solid var(--ink);padding:20px 20px 16px;position:relative;box-shadow:3px 4px 0 rgba(70,48,25,.22)}
+  .notice:before{content:"";position:absolute;top:-8px;left:50%;width:14px;height:14px;border-radius:50%;background:var(--red);border:1.5px solid var(--red-dark);transform:translateX(-50%);box-shadow:1px 2px 2px rgba(0,0,0,.3)}
   .notice:nth-child(1){transform:rotate(-.8deg)} .notice:nth-child(2){transform:rotate(.6deg)} .notice:nth-child(3){transform:rotate(-.4deg)}
   .notice h3{margin:4px 0 6px;font-size:21px}
   .notice .en{font-family:Georgia,serif;font-style:italic;color:var(--muted);font-size:14px}
   .notice p{margin:6px 0}
-  .quote{font-family:"Noto Serif TC",serif;font-size:19px;border-left:4px solid var(--red);padding-left:14px;margin:22px 0}
-  footer{margin-top:56px;border-top:2px solid var(--ink);padding-top:14px;color:var(--muted);font-size:14px}
+  .quote{font-family:var(--hand);font-size:23px;border-left:4px solid var(--red);padding-left:16px;margin:26px 0}
+  .quote .note{font-family:Georgia,serif;font-style:italic;font-size:15px}
+
+  /* 小測驗 */
+  .quiz{display:grid;gap:18px;margin-top:18px}
+  .quiz-card{background:var(--paper2);border:1.5px solid var(--ink);padding:18px 20px;box-shadow:3px 4px 0 rgba(70,48,25,.18);position:relative}
+  .quiz-card:nth-child(odd){transform:rotate(-.35deg)}
+  .quiz-card:nth-child(even){transform:rotate(.3deg)}
+  .quiz-card .q{font-size:17px;font-weight:700;margin:0 0 12px}
+  .quiz-opts{display:flex;gap:10px;flex-wrap:wrap}
+  .quiz-opts button{font-weight:400}
+  .quiz-opts button.right{background:var(--green);color:#fff7e8;border-color:var(--green)}
+  .quiz-opts button.wrong{background:#e5c9c2;text-decoration:line-through wavy var(--red) 2px}
+  .quiz-fb{display:none;margin-top:12px;border-top:1px dashed var(--line);padding-top:10px}
+  footer{margin-top:60px;border-top:2px solid var(--ink);padding-top:14px;color:var(--muted);font-size:14px}
   .hidden{display:none}
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:.01s !important;transition-duration:.01s !important}
+    html{scroll-behavior:auto}
+  }
 </style>
 </head>
 <body>
 <div class="wrap">
 
-  <header class="sign">
+  <header class="sign taped">
     <div class="stamp">互動講解</div>
     <div class="small">阿 明 麵 店 ・ 今 日 公 告</div>
     <h1>一星問題</h1>
@@ -172,17 +421,32 @@
     <p class="note">Why do unhappy customers say nothing in the shop, then leave a one-star review at home?</p>
   </header>
 
+  <div class="sound-row">
+    <button id="soundBtn" aria-pressed="false">音效：關（收銀機、蓋章、撕收據，都是程式合成的）</button>
+  </div>
+
+  <!-- 開場勾子 -->
+  <div class="hook taped tape-left" aria-label="一則一星評論範例">
+    <div class="who">Google 評論 ・ 上班族阿哲</div>
+    <span class="stars" id="hookStars"></span>
+    <p class="text">等了快半小時，麵送來是溫的。跟店員講，他頭也不抬。算了，不會再來了。</p>
+    <div class="when">3 天前</div>
+  </div>
+  <p class="hook-caption">這則一星，老闆是<b>今天早上</b>才看到的。<br>
+  但阿哲三天前就坐在店裡，麵還在桌上——他當時<span class="circled">什麼都沒說</span>。<br>
+  <span class="note">He was right there, three days ago. He just never said a word.</span></p>
+
   <div class="howto">
     <div><b>一、先猜</b><br>100 個不滿的客人，幾個會開口？</div>
-    <div><b>二、開店</b><br>調四個開關，跑完 30 天、120 位客人。</div>
-    <div><b>三、換條件再跑</b><br>跟上一輪比，差別出在哪裡？</div>
+    <div><b>二、開店</b><br>調四個開關，跑完 30 天、120 位客人。月中還會出事，要你做決定。</div>
+    <div><b>三、換條件再跑</b><br>跟上一輪比，差別出在哪裡？挑戰也一起解。</div>
   </div>
 
   <!-- 1 猜猜看 -->
   <section id="guessSec">
     <div class="sec-head"><span class="no">1</span><h2>先猜猜看</h2><span class="en">Make a guess first</span></div>
-    <div class="guess" style="margin-top:18px">
-      <p class="big">假設有 <b>100 位客人</b>吃得不滿意。你覺得，其中幾位會<b>當場或私下跟店家反映</b>？</p>
+    <div class="guess taped" style="margin-top:24px">
+      <p class="big">假設有 <b>100 位客人</b>吃得不滿意。你覺得，其中幾位會<b>私下跟店家反映</b>？</p>
       <div class="row">
         <input type="range" id="guessRange" min="0" max="100" value="30" aria-label="猜測人數">
         <div class="guess-out"><span id="guessVal">30</span><span style="font-size:18px"> 人</span></div>
@@ -190,7 +454,13 @@
       </div>
       <div id="guessReveal">
         <p id="guessText"></p>
-        <p>做客訴研究的人早就發現一件事，叫「<b>沉默的大多數</b>」：不滿意的人裡面，真正開口的通常是少數。
+        <div id="dots" aria-hidden="true"></div>
+        <div class="legend">
+          <span><i style="background:var(--green)"></i>私下反映 <b id="lgPrivate"></b></span>
+          <span><i style="background:var(--amber)"></i>默默離開 <b id="lgSilent"></b></span>
+          <span><i style="background:var(--red)"></i>回家給一星 <b id="lgOneStar"></b></span>
+        </div>
+        <p style="margin-top:16px">做客訴研究的人早就發現一件事，叫「<b>沉默的大多數</b>」：不滿意的人裡面，真正開口的通常是少數。
         多數人不是原諒了，而是<b>默默走掉、不再回來</b>，少數人則把話留到網路上講。
         <span class="note">（The silent majority: most unhappy customers never complain — they just leave.)</span></p>
         <p class="note">下面這家店的數字是為了講解而設計的示意參數，不是任何真實調查統計。重點是看「條件改變時，選擇怎麼變」。</p>
@@ -204,10 +474,10 @@
     <div class="sec-head"><span class="no">2</span><h2>你來當老闆</h2><span class="en">Run the shop for 30 days</span></div>
     <p>客人陸續進門。大約四成的人會遇到問題：等太久、做錯餐、湯冷掉、店員臉很臭……遇到問題的人有三條路：
     <b class="act-private">私下反映</b>、<b class="act-silent">默默離開不再來</b>、<b class="act-onestar">回家給一星</b>。
-    他們選哪條，由左邊四個條件決定。調好之後按「開始營業」。</p>
+    他們選哪條，由左邊四個條件決定。調好之後按「開始營業」——中途會出事，先講好。</p>
 
     <div class="sim">
-      <div class="panel">
+      <div class="panel taped tape-left">
         <h3>店裡的安排</h3>
         <div class="presets">
           <button class="preset" data-preset="nothing">什麼都不做</button>
@@ -217,39 +487,55 @@
 
         <div class="ctl">
           <label>私下反映的管道 <output id="oChannel">20</output></label>
-          <input type="range" id="channel" min="0" max="100" value="20">
+          <input type="range" id="channel" min="0" max="100" value="20" aria-label="私下反映的管道">
           <div class="ends"><span>只能當面講</span><span>桌上有小卡，掃了就能寫</span></div>
           <div class="hint">不用開口、不用被旁邊的人聽見，反映的門檻就低很多。</div>
         </div>
 
         <div class="ctl">
           <label>店家回覆速度 <output id="oReply">30</output></label>
-          <input type="range" id="reply" min="0" max="100" value="30">
+          <input type="range" id="reply" min="0" max="100" value="30" aria-label="店家回覆速度">
           <div class="ends"><span>石沉大海</span><span>當天就回、馬上處理</span></div>
           <div class="hint">客人相信「講了有用」，才值得講。</div>
         </div>
 
         <div class="ctl">
           <label>店員態度 <output id="oAttitude">50</output></label>
-          <input type="range" id="attitude" min="0" max="100" value="50">
+          <input type="range" id="attitude" min="0" max="100" value="50" aria-label="店員態度">
           <div class="ends"><span>臉很臭</span><span>親切、願意聽</span></div>
           <div class="hint">態度差的時候，小問題也會變成大怒氣。</div>
         </div>
 
         <div class="ctl">
           <label>客人怕尷尬的程度 <output id="oEmbarrass">65</output></label>
-          <input type="range" id="embarrass" min="0" max="100" value="65">
+          <input type="range" id="embarrass" min="0" max="100" value="65" aria-label="客人怕尷尬的程度">
           <div class="ends"><span>有話直說</span><span>超怕當場起衝突</span></div>
           <div class="hint">這是客人的個性，老闆改不了——但可以繞過它。</div>
         </div>
 
-        <p class="note">小提示：先用「什麼都不做」跑一輪，再只改一個條件重跑，差別最清楚。</p>
+        <div class="split">
+          <div class="t">照這個安排，遇到問題的客人大概會這樣分：</div>
+          <div class="split-bar" aria-hidden="true">
+            <div id="splitPrivate"></div><div id="splitSilent"></div><div id="splitOneStar"></div>
+          </div>
+          <div class="split-labels">
+            <span class="act-private">私下反映 <b id="splitPrivateV"></b></span>
+            <span class="act-silent">默默離開 <b id="splitSilentV"></b></span>
+            <span class="act-onestar">給一星 <b id="splitOneStarV"></b></span>
+          </div>
+          <p class="note" style="margin:8px 0 0">拉拉看滑桿，這條就跟著變。先猜哪個開關最有用，再開店驗證。</p>
+        </div>
       </div>
 
       <div>
         <div class="shop">
           <div class="shop-top">
-            <div class="menu-board"><b>今日菜單</b><br>陽春麵 60　餛飩麵 80<br>滷蛋 15　燙青菜 40</div>
+            <div class="menu-board">
+              <b>今日菜單</b><br>
+              陽春麵 60　餛飩麵 80<br>
+              麻醬麵 <span class="old">75</span> <span class="new">70</span>　滷肉飯 45<br>
+              滷蛋 15　燙青菜 40　<span class="rec">貢丸湯 35</span>
+            </div>
             <div class="rating-box">
               <div class="note" style="font-size:13px">Google 評分</div>
               <span class="num" id="ratingNum">4.6</span>
@@ -262,6 +548,8 @@
           <div class="bubble" id="bubble">還沒開門。調好左邊的安排，按下面的「開始營業」。</div>
         </div>
 
+        <div class="calendar" id="calendar" aria-label="30 天進度"></div>
+
         <div class="tally">
           <div><div class="n act-private" id="tPrivate">0</div><div class="t">私下反映</div></div>
           <div><div class="n act-silent" id="tSilent">0</div><div class="t">默默離開</div></div>
@@ -271,47 +559,102 @@
 
         <div class="controls">
           <button class="primary" id="runBtn">開始營業</button>
-          <button id="skipBtn" class="hidden">快轉看結果</button>
+          <button id="skipBtn" class="hidden">快轉</button>
+          <button id="speedBtn" class="hidden">速度 ×1</button>
           <span class="progress" id="progress"></span>
         </div>
 
-        <div class="receipt" id="receipt">
-          <div class="r-head">阿明麵店 ・ 營業紀錄</div>
-          <div id="receiptBody"><p>（還沒有紀錄）</p></div>
+        <div id="eventBanner" role="status">
+          <div class="tag" id="eventTag">店裡公告</div>
+          <div class="txt" id="eventText"></div>
+        </div>
+
+        <div id="decisionCard" class="taped">
+          <div class="note" style="letter-spacing:.25em">第 15 天 ・ 出事了，老闆換你決定</div>
+          <h3 id="decisionTitle"></h3>
+          <p id="decisionDesc" style="margin:0"></p>
+          <div id="decisionOptions"></div>
+          <p class="note">沒有標準答案。每個選項都會影響下半個月的客人——還有你的錢包。</p>
         </div>
       </div>
     </div>
 
+    <!-- 評論牆 -->
+    <div class="wall-wrap">
+      <div class="sec-head" style="border-bottom-width:2px">
+        <h2 style="font-size:clamp(21px,4.5vw,27px)">牆上慢慢長出來的話</h2>
+        <span class="en">Three places words can go</span>
+      </div>
+      <p>客人講的話會去三個地方。開店之後盯著這面牆看——尤其是最右邊那欄，
+      <b>現實中的老闆永遠看不到</b>，這裡偷偷讓你看。</p>
+      <div class="wall">
+        <div class="wall-col">
+          <h3>公開評論牆</h3>
+          <div class="sub">Google 上，新客人第一眼就看到（<span id="cPublic">0</span> 張）</div>
+          <div class="wall-list" id="wallPublic"><div class="wall-empty">還沒有人寫。<br>開店之後，一張一張釘上來。</div></div>
+        </div>
+        <div class="wall-col">
+          <h3>意見本</h3>
+          <div class="sub">只有老闆看得到，還來得及補救（<span id="cPrivate">0</span> 張）</div>
+          <div class="wall-list" id="wallPrivate"><div class="wall-empty">本子還很新。<br>有人願意寫，代表他還想給你機會。</div></div>
+        </div>
+        <div class="wall-col">
+          <h3>沒說出口的話</h3>
+          <div class="sub">現實中你永遠看不到這一欄（<span id="cGhost">0</span> 張）</div>
+          <div class="wall-list" id="wallGhost"><div class="wall-empty">這些話只存在客人腦子裡。<br>他們走出門，就再也不回來了。</div></div>
+        </div>
+      </div>
+    </div>
+
+    <details class="log">
+      <summary>營業紀錄（收據）</summary>
+      <div class="receipt">
+        <div class="r-head">阿明麵店 ・ 營業紀錄</div>
+        <div id="receiptBody"><p>（還沒有紀錄）</p></div>
+      </div>
+    </details>
+
     <!-- 結算 -->
     <div id="result">
+      <div class="settle" id="settleReceipt">
+        <div class="shop-name">阿明麵店 ・ A-MING NOODLES</div>
+        <h3>月底結算單</h3>
+        <hr>
+        <div id="settleLines"></div>
+        <hr>
+        <div class="barcode" aria-hidden="true"></div>
+        <div class="thanks">謝謝光臨，下個月見</div>
+        <div class="big-stamp" id="settleStamp"><span>評分</span><span class="n" id="stampRating">4.6</span></div>
+      </div>
+
       <div class="verdict">
         <h3 id="verdictTitle">月底結算</h3>
         <p id="verdictText"></p>
         <p class="note" id="verdictEn"></p>
       </div>
-      <div class="stats">
-        <div><div class="n" id="sRating">–</div><div class="t">Google 評分（開店時 4.6）</div></div>
-        <div><div class="n" id="sReturn">–</div><div class="t">願意再來的客人比例</div></div>
-        <div><div class="n" id="sLost">–</div><div class="t">遇到問題後流失的人</div></div>
-        <div><div class="n" id="sHeard">–</div><div class="t">不滿有被店家聽見的比例</div></div>
-      </div>
+
       <div class="chart">
         <h3>遇到問題的客人，後來怎麼了？</h3>
-        <div class="bar-row"><span>私下反映</span><div class="bar-track"><div class="bar-fill" id="barPrivate" style="background:var(--green)"></div></div><span class="v" id="vPrivate">0</span></div>
-        <div class="bar-row"><span>默默離開</span><div class="bar-track"><div class="bar-fill" id="barSilent" style="background:var(--amber)"></div></div><span class="v" id="vSilent">0</span></div>
-        <div class="bar-row"><span>給一星</span><div class="bar-track"><div class="bar-fill" id="barOneStar" style="background:var(--red)"></div></div><span class="v" id="vOneStar">0</span></div>
+        <div class="bar-row"><span>私下反映</span><div class="bar-track"><div class="bar-fill" id="barPrivate"></div></div><span class="v" id="vPrivate">0</span></div>
+        <div class="bar-row"><span>默默離開</span><div class="bar-track"><div class="bar-fill" id="barSilent"></div></div><span class="v" id="vSilent">0</span></div>
+        <div class="bar-row"><span>給一星</span><div class="bar-track"><div class="bar-fill" id="barOneStar"></div></div><span class="v" id="vOneStar">0</span></div>
         <h3 style="margin-top:22px">評分這一個月怎麼走</h3>
         <canvas id="trend" width="880" height="300"></canvas>
         <p class="note">一星的殺傷力在於：它公開、永久，而且新客人搜尋時第一眼就看到。私下反映剛好相反——只有老闆看得到，還來得及補救。</p>
       </div>
+
+      <h3 style="margin:26px 0 4px">老闆挑戰（跨輪累積，解過就蓋章）</h3>
+      <div class="challenges" id="challengeList"></div>
+
       <div id="compareWrap" class="hidden">
-        <h3 style="margin:22px 0 4px">跟之前幾輪比一比</h3>
+        <h3 style="margin:26px 0 4px">跟之前幾輪比一比</h3>
         <div class="table-scroll"><table class="compare" id="compareTable"></table></div>
       </div>
       <div class="controls">
         <button class="primary" onclick="document.getElementById('simSec').scrollIntoView({behavior:'smooth'})">換個條件，再跑一個月</button>
         <button onclick="document.getElementById('whySec').scrollIntoView({behavior:'smooth'})">先看講解</button>
       </div>
+      <p class="note">重玩小訣竅：一次只改一個開關。事件每輪隨機，月中那個決定也可以換一種選法。</p>
     </div>
   </section>
 
@@ -321,25 +664,60 @@
     <div class="board">
       <div class="notice">
         <h3>怕尷尬</h3><div class="en">It is awkward face to face.</div>
-        <p>當面抱怨要看店員臉色，旁邊還有其他客人。很多人寧可忍一忍，把話留到沒人看見自己的地方講——手機螢幕後面。</p>
+        <p>當面抱怨要看店員臉色，旁邊還有其他客人，搞不好還要跟老闆吵起來。很多人寧可忍一忍，把話留到沒人看見自己的地方講——手機螢幕後面。</p>
         <p>在模擬裡把「怕尷尬」拉高，你會看到私下反映變少、默默離開和一星變多。</p>
       </div>
       <div class="notice">
         <h3>覺得說了也沒用</h3><div class="en">“Nothing will change anyway.”</div>
-        <p>如果意見本從來沒人回，客人很快學會：反映是浪費力氣。不如直接警告其他客人，至少出一口氣。</p>
-        <p>試試預設「有意見本，沒人看」：管道滿分、回覆零分，結果幾乎跟什麼都不做一樣。</p>
+        <p>意見本放櫃檯三個月、灰塵比字還多，客人寫一次沒人回，就學會了：反映是浪費力氣。不如直接警告其他客人，至少出一口氣。</p>
+        <p>試試預設「有意見本，沒人看」：管道滿分、回覆零分，評論牆上會多出好幾張蓋著「未回覆」的紙——然後他們就去公開講了。</p>
       </div>
       <div class="notice">
         <h3>沉默的大多數最貴</h3><div class="en">The silent majority costs the most.</div>
-        <p>給一星的人至少還告訴你哪裡出問題。默默離開的人什麼都不說，你連改的機會都沒有，只會覺得「最近客人怎麼變少了」。</p>
+        <p>給一星的人至少還告訴你哪裡出問題。默默離開的人什麼都不說，你連改的機會都沒有，只會在月底看著結算單想：「最近客人怎麼變少了？」</p>
         <p>所以真正要搶的不是評分，是<b>讓不滿在變成一星之前，先有地方講</b>。</p>
       </div>
     </div>
 
     <p class="quote">「客人不是不想講，是不想在那個場合、用那種方式講。」<br>
     <span class="note">Customers do want to be heard — just not out loud, in front of everyone.</span></p>
+  </section>
 
-    <h3>換你想想</h3>
+  <!-- 4 小測驗 -->
+  <section id="quizSec">
+    <div class="sec-head"><span class="no">4</span><h2>換你判斷</h2><span class="en">Your turn to call it</span></div>
+    <p>三個真實小店天天在發生的場景。選完馬上看解析——跟你剛才跑出來的數字對不對得上？</p>
+    <div class="quiz">
+      <div class="quiz-card taped tape-left">
+        <p class="q">一、客人吃到一根頭髮，招手跟店員講，店員「喔」一聲把碗端走，沒道歉、沒換一碗。這位客人最可能……</p>
+        <div class="quiz-opts">
+          <button data-right="0">當場拍桌大吵</button>
+          <button data-right="1">默默結帳走人，回家給一星</button>
+          <button data-right="0">再點一碗壓壓驚</button>
+        </div>
+        <p class="quiz-fb">多半是第二個。當場吵要花力氣又尷尬，但那個「喔」讓他確定了：這家店不在乎。回家打字不用看臉色，還能警告別人——一星就是這樣來的。</p>
+      </div>
+      <div class="quiz-card">
+        <p class="q">二、櫃檯放了意見本，客人認真寫了半頁。一個月過去，老闆從來沒翻開過。這位客人下次遇到問題會……</p>
+        <div class="quiz-opts">
+          <button data-right="0">再寫一次，寫更長</button>
+          <button data-right="1">覺得講了也沒用，直接公開講</button>
+          <button data-right="0">改打電話到店裡</button>
+        </div>
+        <p class="quiz-fb">第二個。管道只是門，門後沒人，客人學到的不是「這家店有誠意」，而是「講了也沒用」。模擬裡「有意見本，沒人看」那組就是在示範這件事：反映的人變多了，評分一點都沒救回來。</p>
+      </div>
+      <div class="quiz-card taped tape-right">
+        <p class="q">三、你是老闆，預算只夠做一件事。哪個最能減少一星？</p>
+        <div class="quiz-opts">
+          <button data-right="0">換一塊更亮的招牌</button>
+          <button data-right="0">全品項降價 5 元</button>
+          <button data-right="1">桌上放小卡讓客人私下寫，而且當天就回</button>
+        </div>
+        <p class="quiz-fb">第三個。招牌和降價不是沒用，但它們改變不了「不滿意的人去哪裡講話」。一星是在客人離開店之後才發生的——要在那之前，先給他一個不用開口、而且真的有人回的地方。</p>
+      </div>
+    </div>
+
+    <h3 style="margin-top:34px">最後想一想</h3>
     <p>回想你上一次吃到不滿意、或買到有問題的東西：你當場講了嗎？還是默默走掉、或回家才在網路上講？
     如果當時桌上有一張小卡，寫一句話就能讓老闆知道、而且老闆真的會回，你會寫嗎？</p>
     <p>再想一層：如果你是老闆，預算只夠改一件事——裝潢、降價、還是讓客人有地方私下講話而且有人回？
@@ -348,8 +726,10 @@
 
   <footer>
     <p>一星問題 The One-Star Problem — 一個用玩來講解「客人為什麼不開口」的互動頁面。
-    模擬中的機率與參數是教學示意，不是真實統計調查；真實店家的數字會因地區、行業與客群而不同。</p>
-    <p>All numbers in this simulation are illustrative, designed to show how choices shift — not real survey data.</p>
+    模擬中的機率與參數是教學示意，不是真實統計調查；真實店家的數字會因地區、行業與客群而不同。
+    畫面上的紙、膠帶、印章全是 CSS 與 SVG 手工畫的，沒有圖片檔；音效是 Web Audio 程式合成，預設關閉。</p>
+    <p>All numbers in this simulation are illustrative, designed to show how choices shift — not real survey data.
+    Every visual is hand-drawn CSS/SVG; sounds are synthesized in code and off by default.</p>
   </footer>
 </div>
 
@@ -367,6 +747,7 @@ var TOTAL_CUSTOMERS = 120;      // 一個月 30 天、每天 4 位被記錄的�
 var PROBLEM_RATE = 0.42;        // 約四成客人遇到問題
 var START_RATING = 4.6;
 var START_REVIEWS = 86;
+var FIXED_COST = 9500;          // 店租、水電、食材（示意數字）
 
 function clamp01(x){ return Math.max(0, Math.min(1, x)); }
 
@@ -412,36 +793,190 @@ function applyReview(rating, reviewCount, stars){
   return (rating * reviewCount + stars) / (reviewCount + 1);
 }
 
-/* 產生一位客人。rand 是隨機函式（正式跑用 Math.random，測試可傳固定序列）。 */
-var PROBLEMS = [
-  { text:"等了快半小時，麵還沒來", severity:2 },
-  { text:"點的是餛飩麵，送來陽春麵", severity:2 },
-  { text:"湯是溫的，麵都糊在一起", severity:1 },
-  { text:"跟店員講話，他頭也不抬", severity:2 },
-  { text:"桌子沒擦，黏黏的", severity:1 },
-  { text:"結帳多算了一顆滷蛋的錢", severity:3 },
-  { text:"麵裡吃到一根頭髮", severity:3 },
-  { text:"冷氣壞掉，整間店像蒸籠", severity:1 }
-];
-var NAMES = ["小安","阿哲","美玲","建宏","小芬","志豪","雅婷","俊傑","淑芬","家豪",
-             "怡君","宗翰","佳玲","柏翰","心怡","冠廷","筱雯","承恩","惠珍","子翔"];
+/* 不開店也能預估：照目前條件，遇到問題的客人大概怎麼分。
+   把每種嚴重度的權重平均，再算「反映了卻被晾著、升級成一星」的那部分。
+   畫面上的預估條就是用這個，玩家拉滑桿馬上看到變化。 */
+function expectedSplit(params){
+  var sevMix = [0, 0, 0, 0];
+  PROBLEMS.forEach(function(p){ sevMix[p.severity]++; });
+  var acc = { private:0, silent:0, onestar:0 };
+  for (var sev = 1; sev <= 3; sev++){
+    var w = decisionWeights(params, sev);
+    var total = w.private + w.silent + w.onestar;
+    var share = sevMix[sev] / PROBLEMS.length;
+    acc.private += share * w.private / total;
+    acc.silent  += share * w.silent / total;
+    acc.onestar += share * w.onestar / total;
+  }
+  var escalate = acc.private * (1 - resolveChance(params)) * 0.30;
+  acc.private -= escalate;
+  acc.onestar += escalate;
+  return acc;
+}
 
-function makeCustomer(params, rand, index){
-  var name = NAMES[index % NAMES.length];
-  if (rand() >= PROBLEM_RATE){
+/* ---------- 客人與他們的話 ----------
+   每個問題都有三種版本：公開的一星、私下的意見本、沒說出口的心裡話。
+   同一件事，講給誰聽、怎麼講，完全不一樣——這就是整個作品在講的事。 */
+var PROBLEMS = [
+  { text:"等了快半小時，麵還沒來", severity:2,
+    review:"等快半小時就算了，麵送來還是溫的。不會再來了。",
+    note:"老闆不好意思，今天等了滿久的，麵也有點冷，給你們參考一下。",
+    thought:"算了，講了又要等更久。回家再說。" },
+  { text:"點的是餛飩麵，送來陽春麵", severity:2,
+    review:"點餛飩麵來陽春麵，講了還一臉不耐煩。一次店。",
+    note:"我點的是餛飩麵，送錯了沒關係，下次注意一下就好。",
+    thought:"送錯就送錯吧，懶得叫他換了，尷尬。" },
+  { text:"湯是溫的，麵都糊在一起", severity:1,
+    review:"湯不熱、麵糊成一坨，這品質對不起這個價錢。",
+    note:"湯可以再熱一點嗎？麵有點糊，謝謝。",
+    thought:"唉，將就吃吧。下次換別家。" },
+  { text:"跟店員講話，他頭也不抬", severity:2,
+    review:"店員態度有夠差，問個問題頭都不抬。花錢受氣。",
+    note:"店員今天好像心情不好，問事情都沒回，希望能改善。",
+    thought:"臉這麼臭，誰敢跟他講話。走人。" },
+  { text:"桌子沒擦，黏黏的", severity:1,
+    review:"桌子黏的、地上油的，衛生堪憂。",
+    note:"桌子好像沒擦乾淨，黏黏的，提醒一下。",
+    thought:"自己拿衛生紙擦一擦吧，講了怕被白眼。" },
+  { text:"結帳多算了一顆滷蛋的錢", severity:3,
+    review:"多算我一顆滷蛋，回去才發現。做生意這樣喔？",
+    note:"結帳好像多算了一顆滷蛋，我沒點，麻煩確認一下。",
+    thought:"十五塊而已，回去講又要跑一趟。算了，但不會再來。" },
+  { text:"麵裡吃到一根頭髮", severity:3,
+    review:"吃到頭髮！跟店員講，他「喔」一聲就端走，連道歉都沒有。",
+    note:"麵裡有一根頭髮，可能是意外，但處理方式可以再好一點。",
+    thought:"噁心死了。講了也沒用，回家打字比較實在。" },
+  { text:"麻醬麵鹹到一直喝水", severity:1,
+    review:"麻醬麵鹹到懷疑人生，水喝了三杯。",
+    note:"麻醬今天有點鹹，醬可以少一點嗎？",
+    thought:"好鹹……但講了會不會被說嘴刁？算了。" },
+  { text:"說了少辣，結果辣到噴汗", severity:2,
+    review:"明明說少辣，辣到噴汗，根本沒在聽客人講話。",
+    note:"我有說少辣，結果還是很辣，下次麻煩注意，謝謝。",
+    thought:"辣死我了。他們根本沒在聽，講了也白講。" },
+  { text:"外帶等到麵都坨了", severity:2,
+    review:"外帶等二十分鐘，回家麵坨成一塊。先打電話訂也沒用。",
+    note:"外帶等有點久，麵都坨了，湯麵分開裝會好一點。",
+    thought:"以後不外帶了。不，應該是不來了。" },
+  { text:"椅子搖搖晃晃，不敢坐", severity:1,
+    review:"椅子快散了還在用，坐下去差點跌倒。",
+    note:"靠牆那張椅子會搖，有空修一下比較安全。",
+    thought:"換一張坐就好，講了搞不好還被嫌。" },
+  { text:"找錢少找五十塊", severity:3,
+    review:"少找五十，回去問還被說沒這回事。誠信有問題。",
+    note:"剛剛找錢好像少了五十，我人還在店裡，可以確認一下嗎？",
+    thought:"五十塊……回去講會不會被當奧客？唉。" }
+];
+var HAPPY_REVIEWS = [
+  "湯頭很順，餛飩有肉香。巷子裡的寶藏店。",
+  "老闆記得我不吃香菜，這種店不推不行。",
+  "麻醬麵香到不行，價格又佛。推。",
+  "出餐快、態度好，上班族午餐救星。",
+  "滷蛋滷得入味，麵條有嚼勁，會再來。",
+  "下雨天來一碗熱湯，整個人都好了。"
+];
+var NAMES = [
+  ["小安","大學生"],["阿哲","上班族"],["美玲","帶小孩的媽媽"],["建宏","外送員"],
+  ["小芬","護理師"],["志豪","計程車司機"],["雅婷","上班族"],["俊傑","大學生"],
+  ["淑芬","退休老師"],["家豪","工程師"],["怡君","設計師"],["宗翰","業務"],
+  ["佳玲","研究生"],["柏翰","上班族"],["心怡","幼教老師"],["冠廷","大學生"],
+  ["筱雯","上班族"],["承恩","高中生"],["惠珍","家庭主婦"],["子翔","外送員"]
+];
+
+/* ---------- 突發事件 ----------
+   上半月有一個自動發生的小事件（第 8~11 天），
+   第 15 天有一個要玩家做決定的大事件。
+   mods 是這段期間的修正：problemAdd 問題變多/變少、
+   silentMul/onestarMul 某條路變容易被選、reviewMul 好評變多、
+   revenueMul 營收倍率、returnAdd 回頭意願增減。 */
+var AUTO_EVENTS = [
+  { id:"influencer", label:"網紅來拍片",
+    banner:"有個拍美食的網紅來店裡拍片，影片小小爆紅。接下來幾天客人變多、評論也變多——好話壞話都被放大。",
+    mods:{ reviewMul:2.2, onestarMul:1.2, revenueMul:1.25 } },
+  { id:"neighbor", label:"隔壁新開拉麵店",
+    banner:"隔壁新開了一家拉麵店，開幕半價，排隊排到你店門口。這幾天客人比較容易被拉走。",
+    mods:{ silentMul:1.3, returnAdd:-0.08, revenueMul:0.9 } },
+  { id:"rain", label:"連下三天大雨",
+    banner:"連下三天大雨，客人變少，但進門的都是專程來的，火氣也小一點。",
+    mods:{ problemAdd:-0.06, revenueMul:0.8 } },
+  { id:"regular", label:"熟客帶朋友來",
+    banner:"一位熟客帶了整桌朋友來，還一直幫你推銷。這幾天好評特別多。",
+    mods:{ reviewMul:1.8, revenueMul:1.2, problemAdd:-0.03 } }
+];
+
+var DECISIONS = [
+  { id:"ac", title:"冷氣壞了，店裡像蒸籠",
+    desc:"師傅說零件要等，最快明天。店裡已經熱到客人邊吃邊擦汗，有人開始在門口猶豫要不要進來。",
+    options:[
+      { label:"馬上叫師傅來修", cost:3000,
+        desc:"花錢，但客人看得到你在處理。熱的問題直接解決。",
+        mods:{}, attitudeAdd:0.05 },
+      { label:"貼公告道歉，每桌送燙青菜", cost:700,
+        desc:"誠意有到，熱還是熱。至少客人知道你有在想辦法。",
+        mods:{ problemAdd:0.04, onestarMul:0.8, silentMul:0.9 } },
+      { label:"先撐著，月底再說", cost:0,
+        desc:"省錢。至於客人怎麼想，你月底看結算單就知道。",
+        mods:{ problemAdd:0.10, onestarMul:1.25, silentMul:1.1 } }
+    ] },
+  { id:"viral", title:"一支影片把你的店拍紅了",
+    desc:"排隊排到騎樓，廚房快冒煙了。客人等太久的抱怨開始出現，但錢也是真的在進來。",
+    options:[
+      { label:"臨時加開外帶窗口，請工讀生", cost:1800,
+        desc:"花錢疏通人流，品質顧得住，熱度也接得住。",
+        mods:{ problemAdd:-0.04, revenueMul:1.3, reviewMul:1.6 } },
+      { label:"趁熱漲價一成", cost:0,
+        desc:"排隊的人這麼多，不漲白不漲。只是客人記性很好。",
+        mods:{ revenueMul:1.35, onestarMul:1.35, silentMul:1.15, returnAdd:-0.06 } },
+      { label:"照常營業，品質顧好就好", cost:0,
+        desc:"不擴張、不漲價。等太久的人，還是會等太久。",
+        mods:{ problemAdd:0.05, revenueMul:1.25, reviewMul:2.0 } }
+    ] },
+  { id:"rival", title:"隔壁新開店，開幕半價",
+    desc:"隔壁新店開幕半價，整條街都在排。你這邊的熟客也跑去嚐鮮了，午餐時段明顯變空。",
+    options:[
+      { label:"跟著做套餐優惠", cost:1200,
+        desc:"麵加滷蛋加湯做套餐，把客人拉回來，利潤薄一點。",
+        mods:{ revenueMul:1.05, returnAdd:0.05, silentMul:0.9 } },
+      { label:"主打老味道，熟客送滷蛋", cost:600,
+        desc:"不打價格戰，打感情牌。熟客最吃這一套。",
+        mods:{ returnAdd:0.08, reviewMul:1.4 } },
+      { label:"不管，做好自己的", cost:0,
+        desc:"半價遲早結束。只是這半個月，客人先去別人家了。",
+        mods:{ silentMul:1.2, returnAdd:-0.05, revenueMul:0.92 } }
+    ] }
+];
+
+/* 產生一位客人。mods 是事件修正（可省略）。
+   rand 是隨機函式（正式跑用 Math.random，測試可傳固定序列）。 */
+function makeCustomer(params, rand, index, mods){
+  mods = mods || {};
+  var who = NAMES[index % NAMES.length];
+  var spend = Math.round((70 + rand() * 60) * (mods.revenueMul || 1));
+  var base = { name:who[0], tag:who[1], day:Math.floor(index / 4) + 1, spend:spend };
+  var problemRate = Math.max(0.05, Math.min(0.85, PROBLEM_RATE + (mods.problemAdd || 0)));
+  if (rand() >= problemRate){
     // 沒遇到問題：多半會再來，少數人會主動給好評
     var review = null, roll = rand();
-    if (roll < 0.22) review = 5; else if (roll < 0.30) review = 4;
-    return { name:name, outcome:"happy", problem:null, review:review,
-             willReturn: rand() < 0.78, resolved:null };
+    var p5 = 0.22 * (mods.reviewMul || 1), p4 = 0.08 * (mods.reviewMul || 1);
+    if (roll < p5) review = 5; else if (roll < p5 + p4) review = 4;
+    base.outcome = "happy"; base.problem = null; base.review = review;
+    base.reviewText = review ? HAPPY_REVIEWS[Math.floor(rand() * HAPPY_REVIEWS.length)] : null;
+    base.willReturn = rand() < clamp01(0.78 + (mods.returnAdd || 0));
+    base.resolved = null; base.wasPrivate = false;
+    return base;
   }
   var problem = PROBLEMS[Math.floor(rand() * PROBLEMS.length)];
-  var outcome = pickByWeights(decisionWeights(params, problem.severity), rand());
-  var review2 = null, willReturn = false, resolved = null;
+  var w = decisionWeights(params, problem.severity);
+  if (mods.silentMul) w.silent *= mods.silentMul;
+  if (mods.onestarMul) w.onestar *= mods.onestarMul;
+  if (mods.privateMul) w.private *= mods.privateMul;
+  var outcome = pickByWeights(w, rand());
+  var review2 = null, willReturn = false, resolved = null, wasPrivate = false;
   if (outcome === "private"){
+    wasPrivate = true;
     resolved = rand() < resolveChance(params);
     if (resolved){
-      willReturn = rand() < 0.82;
+      willReturn = rand() < clamp01(0.82 + (mods.returnAdd || 0));
       if (rand() < 0.18) review2 = 5;      // 被好好處理的人，有時反而給五星
     } else if (rand() < 0.30){
       outcome = "onestar"; review2 = 1;    // 講了卻被晾著，怒氣升級成一星
@@ -450,73 +985,199 @@ function makeCustomer(params, rand, index){
       willReturn = rand() < 0.25;
     }
   } else if (outcome === "silent"){
-    willReturn = rand() < 0.14;
+    willReturn = rand() < clamp01(0.14 + (mods.returnAdd || 0));
   } else {
     review2 = 1;
     willReturn = rand() < 0.05;
   }
-  return { name:name, outcome:outcome, problem:problem, review:review2,
-           willReturn:willReturn, resolved:resolved };
+  base.outcome = outcome; base.problem = problem; base.review = review2;
+  base.reviewText = review2 === 1
+    ? (wasPrivate ? "我先私下講過了，沒人理。只好公開講：" + problem.review : problem.review)
+    : (review2 === 5 ? "本來有點不開心，跟老闆講完馬上處理好。這種店值得五星。" : null);
+  base.willReturn = willReturn; base.resolved = resolved; base.wasPrivate = wasPrivate;
+  return base;
 }
 
-/* 跑完一整輪，回傳結算。rand 可注入，方便測試重現。 */
+/* 一個月的狀態。先算好再播，結算數字和動畫永遠對得起來。 */
+function newMonth(params){
+  return { params:params, customers:[], counts:{ private:0, silent:0, onestar:0, happy:0 },
+           rating:START_RATING, reviews:START_REVIEWS, trend:[START_RATING],
+           problemTotal:0, lost:0, returning:0, heard:0,
+           revenue:0, eventCost:0, autoEvent:null, decision:null, choice:null };
+}
+
+/* 往這個月加入 n 位客人（從第 from 位開始）。
+   modsFor(index) 回傳該位客人適用的事件修正。 */
+function addCustomers(state, from, n, rand, params, modsFor){
+  for (var i = from; i < from + n; i++){
+    var cu = makeCustomer(params, rand, i, modsFor ? modsFor(i) : null);
+    state.customers.push(cu);
+    state.counts[cu.outcome]++;
+    state.revenue += cu.spend;
+    if (cu.willReturn) state.returning++;
+    if (cu.outcome !== "happy"){
+      state.problemTotal++;
+      if (!cu.willReturn) state.lost++;
+      if (cu.outcome === "private") state.heard++;
+    }
+    if (cu.review){ state.rating = applyReview(state.rating, state.reviews, cu.review); state.reviews++; }
+    if ((i + 1) % 4 === 0) state.trend.push(state.rating);   // 每天記一次評分
+  }
+  return state;
+}
+
+function finalizeMonth(state){
+  state.returnRate = state.returning / TOTAL_CUSTOMERS;
+  state.heardRate = state.problemTotal ? state.heard / state.problemTotal : 0;
+  state.net = state.revenue - FIXED_COST - state.eventCost;
+  return state;
+}
+
+/* 抽事件：上半月小事件 + 月中大事件，同主題不重複
+   （網紅小事件之後，不會又來一次爆紅抉擇）。 */
+function pickEvents(rand){
+  var auto = AUTO_EVENTS[Math.floor(rand() * AUTO_EVENTS.length)];
+  var pool = DECISIONS.filter(function(d){
+    return !(auto.id === "influencer" && d.id === "viral")
+        && !(auto.id === "neighbor" && d.id === "rival");
+  });
+  var decision = pool[Math.floor(rand() * pool.length)];
+  return { auto:auto, decision:decision };
+}
+
+/* 小事件生效期間：第 8 天到第 11 天（第 28~43 位客人） */
+function autoModsFor(auto){
+  return function(index){ return (index >= 28 && index < 44) ? auto.mods : null; };
+}
+
+/* 月中抉擇套用到下半月：回傳 { params, mods } */
+function applyChoice(params, choice){
+  var p = { channel:params.channel, reply:params.reply,
+            attitude:clamp01(params.attitude + (choice.attitudeAdd || 0)),
+            embarrass:params.embarrass };
+  return { params:p, mods:choice.mods || {} };
+}
+
+/* 跑完一整輪（不互動版，給測試和猜猜看用）：
+   月中抉擇自動選最後一個「什麼都不做」的選項。 */
 function runSimulation(params, rand){
   rand = rand || Math.random;
-  var rating = START_RATING, reviews = START_REVIEWS;
-  var counts = { private:0, silent:0, onestar:0, happy:0 };
-  var problemTotal = 0, lost = 0, returning = 0, heard = 0;
-  var trend = [rating], customers = [];
-  for (var i = 0; i < TOTAL_CUSTOMERS; i++){
-    var cu = makeCustomer(params, rand, i);
-    customers.push(cu);
-    counts[cu.outcome]++;
-    if (cu.willReturn) returning++;
-    if (cu.outcome !== "happy"){
-      problemTotal++;
-      if (!cu.willReturn) lost++;
-      if (cu.outcome === "private") heard++;
-    }
-    if (cu.review){ rating = applyReview(rating, reviews, cu.review); reviews++; }
-    if ((i + 1) % 4 === 0) trend.push(rating);   // 每天記一次評分
-  }
-  return { params:params, customers:customers, counts:counts,
-           rating:rating, reviews:reviews, trend:trend,
-           problemTotal:problemTotal, lost:lost,
-           returnRate: returning / TOTAL_CUSTOMERS,
-           heardRate: problemTotal ? heard / problemTotal : 0 };
+  var state = newMonth(params);
+  var ev = pickEvents(rand);
+  state.autoEvent = ev.auto; state.decision = ev.decision;
+  addCustomers(state, 0, 60, rand, params, autoModsFor(ev.auto));
+  var choice = ev.decision.options[ev.decision.options.length - 1];
+  state.choice = choice; state.eventCost += choice.cost;
+  var second = applyChoice(params, choice);
+  addCustomers(state, 60, 60, rand, second.params, function(){ return second.mods; });
+  return finalizeMonth(state);
 }
 
 if (typeof module !== "undefined" && module.exports){
   module.exports = { decisionWeights:decisionWeights, pickByWeights:pickByWeights,
-    resolveChance:resolveChance, applyReview:applyReview,
-    makeCustomer:makeCustomer, runSimulation:runSimulation,
-    TOTAL_CUSTOMERS:TOTAL_CUSTOMERS, START_RATING:START_RATING };
+    resolveChance:resolveChance, applyReview:applyReview, expectedSplit:expectedSplit,
+    makeCustomer:makeCustomer, runSimulation:runSimulation, newMonth:newMonth,
+    addCustomers:addCustomers, finalizeMonth:finalizeMonth, pickEvents:pickEvents,
+    autoModsFor:autoModsFor, applyChoice:applyChoice,
+    TOTAL_CUSTOMERS:TOTAL_CUSTOMERS, START_RATING:START_RATING, PROBLEMS:PROBLEMS,
+    AUTO_EVENTS:AUTO_EVENTS, DECISIONS:DECISIONS };
 }
+</script>
 
+<script>
+"use strict";
 /* ============================================================
    畫面部分（只有在瀏覽器裡才跑）
+   流程：先把上半月算好 → 一位一位播 → 第 15 天停下來讓玩家決定
+        → 算下半月 → 繼續播 → 印結算單。
    ============================================================ */
-if (typeof document !== "undefined"){
+(function(){
   var $ = function(id){ return document.getElementById(id); };
   var COLORS = { private:"#3f6b4f", silent:"#b97a1e", onestar:"#b23a2a", happy:"#8a7a5f" };
   var LABELS = { private:"私下反映", silent:"默默離開", onestar:"給一星", happy:"吃得開心" };
-  var history = [], timer = null, playing = null, playIndex = 0;
+  var SHIRTS = ["#7a8b5a","#a35d4a","#5a6e8b","#b98a3a","#6e5a7a","#4a7a72","#8b5a6e","#5d6e4a"];
+  var INKS = ["#2c2117","#2e4a7a","#3a3a3a","#5a2e6e","#274435"];
+  var history = [], timer = null, month = null, playIndex = 0;
+  var live = null, speedBatch = 1, phase = "idle";   // idle/playing/decision/done
+  var shownBanner = {};
 
+  /* ---------- 音效：Web Audio 程式合成，預設關 ---------- */
+  var audioCtx = null, soundOn = false;
+  function tone(freq, delay, dur, type, gain){
+    var t = audioCtx.currentTime + delay;
+    var o = audioCtx.createOscillator(), g = audioCtx.createGain();
+    o.type = type || "sine"; o.frequency.setValueAtTime(freq, t);
+    g.gain.setValueAtTime(gain || 0.12, t);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    o.connect(g).connect(audioCtx.destination);
+    o.start(t); o.stop(t + dur + 0.02);
+  }
+  function noiseBurst(delay, dur, freq, gain, type){
+    var t = audioCtx.currentTime + delay;
+    var len = Math.floor(audioCtx.sampleRate * dur);
+    var buf = audioCtx.createBuffer(1, len, audioCtx.sampleRate);
+    var data = buf.getChannelData(0);
+    for (var i = 0; i < len; i++) data[i] = (Math.random() * 2 - 1) * (1 - i / len);
+    var src = audioCtx.createBufferSource(); src.buffer = buf;
+    var f = audioCtx.createBiquadFilter(); f.type = type || "bandpass"; f.frequency.value = freq;
+    var g = audioCtx.createGain(); g.gain.value = gain || 0.15;
+    src.connect(f).connect(g).connect(audioCtx.destination);
+    src.start(t);
+  }
+  function sfx(name){
+    if (!soundOn || !audioCtx) return;
+    try {
+      if (name === "register"){          // 收銀機：叮、叮、抽屜滑開
+        tone(1568, 0, 0.18, "sine", 0.10); tone(2093, 0.09, 0.25, "sine", 0.10);
+        noiseBurst(0.05, 0.16, 2600, 0.05, "highpass");
+      } else if (name === "paper"){      // 紙卡釘上牆
+        noiseBurst(0, 0.09, 1800, 0.10); tone(320, 0, 0.05, "triangle", 0.05);
+      } else if (name === "stamp"){      // 蓋章：悶悶一聲
+        tone(88, 0, 0.22, "sine", 0.30); noiseBurst(0, 0.07, 420, 0.18, "lowpass");
+      } else if (name === "tear"){       // 撕收據
+        noiseBurst(0, 0.4, 3200, 0.12, "highpass"); noiseBurst(0.12, 0.3, 2400, 0.08, "highpass");
+      } else if (name === "bell"){       // 門口風鈴
+        tone(2637, 0, 0.4, "sine", 0.05); tone(3520, 0.07, 0.35, "sine", 0.04);
+      }
+    } catch (e) { /* 音效失敗不影響遊戲 */ }
+  }
+  $("soundBtn").addEventListener("click", function(){
+    soundOn = !soundOn;
+    if (soundOn && !audioCtx){
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if (AC) audioCtx = new AC();
+    }
+    if (audioCtx && audioCtx.state === "suspended") audioCtx.resume();
+    this.textContent = soundOn ? "音效：開（再按一次關掉）" : "音效：關（收銀機、蓋章、撕收據，都是程式合成的）";
+    this.setAttribute("aria-pressed", soundOn ? "true" : "false");
+    if (soundOn) sfx("register");
+  });
+
+  /* ---------- 小圖示（SVG 手工畫） ---------- */
   function starSVG(filled){
     return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.5l-5.9 3.1 1.2-6.5L2.5 9.5l6.6-.9z" fill="'
       + (filled ? "#b97a1e" : "none") + '" stroke="#b97a1e" stroke-width="1.6"/></svg>';
+  }
+  function starsHTML(n){
+    var h = "";
+    for (var i = 1; i <= 5; i++) h += starSVG(n >= i);
+    return h;
   }
   function drawStars(rating){
     var html = "";
     for (var i = 1; i <= 5; i++) html += starSVG(rating >= i - 0.35);
     $("ratingStars").innerHTML = html;
   }
-  function personSVG(color){
+  $("hookStars").innerHTML = starsHTML(1);
+  function personSVG(color, shirt){
     return '<svg viewBox="0 0 30 38" aria-hidden="true">'
-      + '<circle cx="15" cy="8" r="6" fill="' + color + '"/>'
-      + '<path d="M4 36c0-9 5-14 11-14s11 5 11 14z" fill="' + color + '" opacity="0.75"/></svg>';
+      + '<circle cx="15" cy="8" r="6" fill="#e8c39a" stroke="' + color + '" stroke-width="2"/>'
+      + '<path d="M9 6c1-4 11-4 12 0-3-1.6-9-1.6-12 0z" fill="#3a2c1e"/>'
+      + '<path d="M4 36c0-9 5-14 11-14s11 5 11 14z" fill="' + shirt + '"/>'
+      + '<circle cx="15" cy="27" r="3.4" fill="' + color + '"/></svg>';
   }
 
+  /* ---------- 滑桿與預估條 ---------- */
   function readParams(){
     return { channel:+$("channel").value/100, reply:+$("reply").value/100,
              attitude:+$("attitude").value/100, embarrass:+$("embarrass").value/100 };
@@ -526,6 +1187,14 @@ if (typeof document !== "undefined"){
     $("oReply").textContent = $("reply").value;
     $("oAttitude").textContent = $("attitude").value;
     $("oEmbarrass").textContent = $("embarrass").value;
+    var s = expectedSplit(readParams());
+    var pct = function(x){ return Math.round(x * 100) + "%"; };
+    $("splitPrivate").style.width = (s.private * 100) + "%";
+    $("splitSilent").style.width = (s.silent * 100) + "%";
+    $("splitOneStar").style.width = (s.onestar * 100) + "%";
+    $("splitPrivateV").textContent = pct(s.private);
+    $("splitSilentV").textContent = pct(s.silent);
+    $("splitOneStarV").textContent = pct(s.onestar);
   }
   ["channel","reply","attitude","embarrass"].forEach(function(id){
     $(id).addEventListener("input", function(){
@@ -547,26 +1216,113 @@ if (typeof document !== "undefined"){
       syncOutputs();
       document.querySelectorAll(".preset").forEach(function(b){ b.classList.remove("on"); });
       btn.classList.add("on");
+      sfx("paper");
     });
   });
 
-  /* 猜猜看 */
+  /* ---------- 猜猜看：100 個點 ---------- */
   $("guessRange").addEventListener("input", function(){ $("guessVal").textContent = this.value; });
   $("guessBtn").addEventListener("click", function(){
     var guess = +$("guessRange").value;
-    // 用預設條件跑幾輪取平均，讓揭曉的數字跟下面的模擬對得起來
-    var heard = 0, total = 0;
+    // 用「什麼都不做」的一般小店條件跑幾輪取平均，跟下面的模擬對得起來
+    var base = { channel:0.05, reply:0.10, attitude:0.45, embarrass:0.65 };
+    var acc = { private:0, silent:0, onestar:0 }, total = 0;
     for (var i = 0; i < 40; i++){
-      var r = runSimulation(readParams());
-      heard += r.counts.private; total += r.problemTotal;
+      var r = runSimulation(base);
+      acc.private += r.counts.private; acc.silent += r.counts.silent;
+      acc.onestar += r.counts.onestar; total += r.problemTotal;
     }
-    var pct = Math.round(heard / total * 100);
-    $("guessText").innerHTML = "你猜 <b>" + guess + " 人</b>。在這家店目前的條件下，模擬裡 100 位不滿的客人，"
-      + "大約只有 <b>" + pct + " 人</b>會私下反映——剩下的人，店家根本不知道他們不滿意。";
+    var nP = Math.round(acc.private / total * 100);
+    var nO = Math.round(acc.onestar / total * 100);
+    var nS = 100 - nP - nO;
+    $("guessText").innerHTML = "你猜 <b>" + guess + " 人</b>。在一家「什麼都不做」的普通小店裡，"
+      + "100 位不滿的客人，大約只有 <b>" + nP + " 人</b>會私下反映——"
+      + "剩下的人，店家根本不知道他們不滿意。下面 100 個點，就是這 100 個人：";
+    $("lgPrivate").textContent = nP + " 人";
+    $("lgSilent").textContent = nS + " 人";
+    $("lgOneStar").textContent = nO + " 人";
+    var dots = $("dots"); dots.innerHTML = "";
+    var colors = [];
+    for (var a = 0; a < nP; a++) colors.push("#3f6b4f");
+    for (var b = 0; b < nS; b++) colors.push("#b97a1e");
+    for (var c = 0; c < nO; c++) colors.push("#b23a2a");
+    colors.forEach(function(col, idx){
+      var d = document.createElement("i");
+      d.className = "on"; d.style.background = col;
+      d.style.animationDelay = (idx * 12) + "ms";
+      dots.appendChild(d);
+    });
     $("guessReveal").style.display = "block";
+    sfx("bell");
   });
 
-  /* 營業動畫：先把整輪算好，再一位一位播出來 */
+  /* ---------- 月曆 ---------- */
+  function buildCalendar(){
+    var cal = $("calendar"); cal.innerHTML = "";
+    for (var d = 1; d <= 30; d++){
+      var cell = document.createElement("i");
+      cell.textContent = d; cell.id = "cal" + d;
+      cal.appendChild(cell);
+    }
+  }
+  function markCalendar(day){
+    for (var d = 1; d <= 30; d++){
+      var cell = $("cal" + d);
+      cell.className = d < day ? "done" : (d === day ? "today" : "");
+    }
+  }
+
+  /* ---------- 評論牆 ---------- */
+  var wallCounts = { public:0, private:0, ghost:0 };
+  function pseudoRand(seed){ var x = Math.sin(seed * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); }
+  function addCard(listId, cu, kind, text, stamp){
+    var list = $(listId);
+    var empty = list.querySelector(".wall-empty");
+    if (empty) empty.remove();
+    var seed = playIndex * 3 + kind.length;
+    var card = document.createElement("div");
+    card.className = "card" + (kind === "ghost" ? " ghost" : "");
+    card.style.transform = "rotate(" + ((pseudoRand(seed) - 0.5) * 3.4).toFixed(2) + "deg)";
+    var ink = kind === "ghost" ? "#6d5836" : INKS[Math.floor(pseudoRand(seed + 1) * INKS.length)];
+    var size = 16 + Math.floor(pseudoRand(seed + 2) * 4);
+    var stars = "";
+    if (kind === "public" && cu.review) stars = '<span class="stars">' + starsHTML(cu.review) + "</span>";
+    card.innerHTML =
+      '<div class="meta"><span>' + cu.tag + cu.name + " ・ 第" + cu.day + "天</span>" + stars + "</div>"
+      + '<p class="txt" style="color:' + ink + ";font-size:" + size + 'px">' + text + "</p>"
+      + (stamp ? '<div class="mini-stamp" style="color:' + stamp.color + '">' + stamp.text + "</div>" : "");
+    list.insertBefore(card, list.firstChild);
+    // 牆上最多留 16 張，舊的收起來，數字照算
+    while (list.children.length > 16) list.removeChild(list.lastChild);
+    wallCounts[kind]++;
+    $("cPublic").textContent = wallCounts.public;
+    $("cPrivate").textContent = wallCounts.private;
+    $("cGhost").textContent = wallCounts.ghost;
+    sfx("paper");
+  }
+  function wallFor(cu){
+    if (cu.outcome === "happy"){
+      if (cu.review) addCard("wallPublic", cu, "public", cu.reviewText, null);
+    } else if (cu.outcome === "private"){
+      addCard("wallPrivate", cu, "private", cu.problem.note,
+        cu.resolved ? { text:"已處理", color:"#3f6b4f" } : { text:"未回覆", color:"#b23a2a" });
+      if (cu.review === 5) addCard("wallPublic", cu, "public", cu.reviewText, null);
+    } else if (cu.outcome === "silent"){
+      addCard("wallGhost", cu, "ghost", cu.problem.thought, null);
+    } else { // onestar
+      if (cu.wasPrivate){
+        addCard("wallPrivate", cu, "private", cu.problem.note, { text:"未回覆", color:"#b23a2a" });
+      }
+      addCard("wallPublic", cu, "public", cu.reviewText, null);
+    }
+  }
+
+  /* ---------- 播放 ---------- */
+  function showBanner(tag, text){
+    $("eventTag").textContent = tag;
+    $("eventText").textContent = text;
+    $("eventBanner").style.display = "block";
+  }
   function resetBoard(){
     $("crowd").innerHTML = "";
     $("receiptBody").innerHTML = "";
@@ -575,14 +1331,24 @@ if (typeof document !== "undefined"){
     $("reviewCount").textContent = START_REVIEWS + " 則評論";
     drawStars(START_RATING);
     $("result").style.display = "none";
+    $("decisionCard").style.display = "none";
+    $("eventBanner").style.display = "none";
+    wallCounts = { public:0, private:0, ghost:0 };
+    $("cPublic").textContent = "0"; $("cPrivate").textContent = "0"; $("cGhost").textContent = "0";
+    $("wallPublic").innerHTML = '<div class="wall-empty">還沒有人寫。<br>開店之後，一張一張釘上來。</div>';
+    $("wallPrivate").innerHTML = '<div class="wall-empty">本子還很新。<br>有人願意寫，代表他還想給你機會。</div>';
+    $("wallGhost").innerHTML = '<div class="wall-empty">這些話只存在客人腦子裡。<br>他們走出門，就再也不回來了。</div>';
+    buildCalendar(); markCalendar(1);
+    shownBanner = {};
   }
 
-  function showCustomer(cu, rating, reviews){
+  function showCustomer(cu){
     var crowd = $("crowd");
-    if (crowd.children.length >= 40) crowd.removeChild(crowd.firstChild);
+    if (crowd.children.length >= 36) crowd.removeChild(crowd.firstChild);
     var div = document.createElement("div");
     div.className = "person";
-    div.innerHTML = personSVG(COLORS[cu.outcome]) + '<div class="tag">' + LABELS[cu.outcome] + "</div>";
+    div.innerHTML = personSVG(COLORS[cu.outcome], SHIRTS[playIndex % SHIRTS.length])
+      + '<div class="tag">' + LABELS[cu.outcome] + "</div>";
     crowd.appendChild(div);
 
     var line;
@@ -598,16 +1364,17 @@ if (typeof document !== "undefined"){
            + '<span class="act act-silent">什麼都沒說，默默離開</span>。老闆完全不知道。';
     } else {
       line = '<span class="who">' + cu.name + '</span> 遇到「' + cu.problem.text + '」，'
+           + (cu.wasPrivate ? "先私下講過、沒人理，" : "")
            + '<span class="act act-onestar">回家給了一星</span>。';
     }
     $("bubble").innerHTML = line;
-    $("ratingNum").textContent = rating.toFixed(1);
-    $("reviewCount").textContent = reviews + " 則評論";
-    drawStars(rating);
+    $("ratingNum").textContent = live.rating.toFixed(1);
+    $("reviewCount").textContent = live.reviews + " 則評論";
+    drawStars(live.rating);
+    wallFor(cu);
 
-    var day = Math.floor(playIndex / 4) + 1;
     var p = document.createElement("p");
-    p.textContent = "第" + day + "天 " + cu.name + " — "
+    p.textContent = "第" + cu.day + "天 " + cu.name + " — "
       + (cu.problem ? cu.problem.text + " → " : "") + LABELS[cu.outcome]
       + (cu.review ? "（" + cu.review + " 星）" : "");
     var body = $("receiptBody");
@@ -615,60 +1382,140 @@ if (typeof document !== "undefined"){
     body.parentNode.scrollTop = body.parentNode.scrollHeight;
   }
 
-  function finishRun(result){
-    clearInterval(timer); timer = null;
+  function milestones(index){
+    if (index === 28 && !shownBanner.auto){
+      shownBanner.auto = true;
+      showBanner("店裡公告 ・ " + month.autoEvent.label, month.autoEvent.banner);
+      sfx("bell");
+    }
+    if (index === 44 && !shownBanner.autoEnd){
+      shownBanner.autoEnd = true;
+      showBanner("店裡公告", "那陣子過去了，日子照常。注意看牆：默默離開的人，老闆從頭到尾沒收到任何通知。");
+    }
+    if (index === 88 && !shownBanner.late){
+      shownBanner.late = true;
+      showBanner("老闆筆記", "下半個月了。公開評論牆和意見本，哪一邊長得比較快？那就是客人覺得「講話有沒有用」的答案。");
+    }
+  }
+
+  function playStep(){
+    var target = (phase === "playing" && month.customers.length === 60) ? 60 : TOTAL_CUSTOMERS;
+    for (var k = 0; k < speedBatch && playIndex < target; k++){
+      milestones(playIndex);
+      var cu = month.customers[playIndex];
+      live.tally[cu.outcome]++;
+      if (cu.review){ live.rating = applyReview(live.rating, live.reviews, cu.review); live.reviews++; }
+      showCustomer(cu);
+      playIndex++;
+    }
+    $("tPrivate").textContent = live.tally.private;
+    $("tSilent").textContent = live.tally.silent;
+    $("tOneStar").textContent = live.tally.onestar;
+    $("tHappy").textContent = live.tally.happy;
+    var day = Math.min(30, Math.floor(playIndex / 4) + 1);
+    $("progress").textContent = "第 " + day + " 天 / 30 天";
+    markCalendar(playIndex >= TOTAL_CUSTOMERS ? 31 : day);
+    if (playIndex >= target){
+      clearInterval(timer); timer = null;
+      if (target === 60) showDecision(); else finishRun();
+    }
+  }
+  function startTimer(){ clearInterval(timer); timer = setInterval(playStep, 115); }
+
+  function showDecision(){
+    phase = "decision";
+    $("progress").textContent = "第 15 天 ・ 等你決定";
+    $("skipBtn").classList.add("hidden");
+    var d = month.decision;
+    $("decisionTitle").textContent = d.title;
+    $("decisionDesc").textContent = d.desc;
+    var box = $("decisionOptions"); box.innerHTML = "";
+    d.options.forEach(function(opt){
+      var btn = document.createElement("button");
+      btn.innerHTML = "<b>" + opt.label + '</b><span class="cost">'
+        + (opt.cost ? "花 NT$" + opt.cost.toLocaleString() : "不花錢") + "</span><br>" + opt.desc;
+      btn.addEventListener("click", function(){ chooseOption(opt); });
+      box.appendChild(btn);
+    });
+    $("decisionCard").style.display = "block";
+    $("decisionCard").scrollIntoView({ behavior:"smooth", block:"center" });
+    sfx("bell");
+  }
+
+  function chooseOption(opt){
+    month.choice = opt;
+    month.eventCost += opt.cost;
+    var second = applyChoice(month.params, opt);
+    addCustomers(month, 60, 60, Math.random, second.params, function(){ return second.mods; });
+    finalizeMonth(month);
+    $("decisionCard").style.display = "none";
+    showBanner("老闆決定了", "你選了「" + opt.label + "」"
+      + (opt.cost ? "，花了 NT$" + opt.cost.toLocaleString() + "。" : "。")
+      + "下半個月，看看客人怎麼回應。");
+    sfx("stamp");
+    phase = "playing";
+    $("skipBtn").classList.remove("hidden");
+    startTimer();
+  }
+
+  function finishRun(){
+    phase = "done";
     $("runBtn").disabled = false;
     $("runBtn").textContent = "再跑一個月";
     $("skipBtn").classList.add("hidden");
+    $("speedBtn").classList.add("hidden");
     $("progress").textContent = "30 天跑完了";
-    history.push(result);
-    showResult(result);
+    history.push(month);
+    sfx("register");
+    setTimeout(function(){ sfx("tear"); }, 500);
+    showResult(month);
   }
 
   $("runBtn").addEventListener("click", function(){
     resetBoard();
-    playing = runSimulation(readParams());
-    playIndex = 0;
+    var params = readParams();
+    month = newMonth(params);
+    var ev = pickEvents(Math.random);
+    month.autoEvent = ev.auto; month.decision = ev.decision;
+    addCustomers(month, 0, 60, Math.random, params, autoModsFor(ev.auto));
+    playIndex = 0; phase = "playing";
+    live = { rating:START_RATING, reviews:START_REVIEWS,
+             tally:{ private:0, silent:0, onestar:0, happy:0 } };
     $("runBtn").disabled = true;
     $("skipBtn").classList.remove("hidden");
-    var rating = START_RATING, reviews = START_REVIEWS;
-    var tally = { private:0, silent:0, onestar:0, happy:0 };
-    playing._live = { rating:rating, reviews:reviews, tally:tally };
-    timer = setInterval(function(){
-      // 一次播 2 位，整輪約 9 秒
-      for (var k = 0; k < 2 && playIndex < TOTAL_CUSTOMERS; k++){
-        var cu = playing.customers[playIndex];
-        tally[cu.outcome]++;
-        if (cu.review){ rating = applyReview(rating, reviews, cu.review); reviews++; }
-        showCustomer(cu, rating, reviews);
-        playIndex++;
-      }
-      $("tPrivate").textContent = tally.private;
-      $("tSilent").textContent = tally.silent;
-      $("tOneStar").textContent = tally.onestar;
-      $("tHappy").textContent = tally.happy;
-      $("progress").textContent = "第 " + Math.min(30, Math.floor(playIndex/4)+1) + " 天 / 30 天";
-      if (playIndex >= TOTAL_CUSTOMERS) finishRun(playing);
-    }, 150);
+    $("speedBtn").classList.remove("hidden");
+    $("bubble").textContent = "開門了。客人一位一位進來，看他們遇到問題時怎麼選。";
+    sfx("register");
+    startTimer();
+  });
+
+  $("speedBtn").addEventListener("click", function(){
+    speedBatch = speedBatch === 1 ? 3 : 1;
+    this.textContent = "速度 ×" + speedBatch;
   });
 
   $("skipBtn").addEventListener("click", function(){
-    if (!playing) return;
-    clearInterval(timer);
-    // 把剩下的人一次補齊畫面數字
-    var tally = { private:0, silent:0, onestar:0, happy:0 };
-    playing.customers.forEach(function(cu){ tally[cu.outcome]++; });
-    $("tPrivate").textContent = tally.private;
-    $("tSilent").textContent = tally.silent;
-    $("tOneStar").textContent = tally.onestar;
-    $("tHappy").textContent = tally.happy;
-    $("ratingNum").textContent = playing.rating.toFixed(1);
-    $("reviewCount").textContent = playing.reviews + " 則評論";
-    drawStars(playing.rating);
-    $("bubble").innerHTML = "一個月過去了。往下看結算。";
-    finishRun(playing);
+    if (!month || phase !== "playing") return;
+    clearInterval(timer); timer = null;
+    var target = month.customers.length === 60 ? 60 : TOTAL_CUSTOMERS;
+    while (playIndex < target){
+      milestones(playIndex);
+      var cu = month.customers[playIndex];
+      live.tally[cu.outcome]++;
+      if (cu.review){ live.rating = applyReview(live.rating, live.reviews, cu.review); live.reviews++; }
+      showCustomer(cu);
+      playIndex++;
+    }
+    $("tPrivate").textContent = live.tally.private;
+    $("tSilent").textContent = live.tally.silent;
+    $("tOneStar").textContent = live.tally.onestar;
+    $("tHappy").textContent = live.tally.happy;
+    $("progress").textContent = "第 " + Math.min(30, Math.floor(playIndex / 4) + 1) + " 天 / 30 天";
+    markCalendar(playIndex >= TOTAL_CUSTOMERS ? 31 : Math.floor(playIndex / 4) + 1);
+    if (target === 60) showDecision(); else finishRun();
   });
 
+  /* ---------- 結算 ---------- */
   function verdictFor(r){
     var drop = START_RATING - r.rating;
     if (r.heardRate >= 0.40 && r.returnRate >= 0.60)
@@ -677,7 +1524,7 @@ if (typeof document !== "undefined"){
         en:"Most unhappy customers told you first — because telling you was easy, and it worked." };
     if (r.counts.onestar >= 10 && drop >= 0.35)
       return { t:"評分被一星慢慢磨掉",
-        x:"這個月累積了 " + r.counts.onestar + " 則一星，評分從 4.6 掉到 " + r.rating.toFixed(1) + "。更麻煩的是，還有 " + r.counts.silent + " 個人什麼都沒說就走了——你連他們為什麼走都不知道。",
+        x:"這個月累積了 " + r.counts.onestar + " 則一星，評分從 4.6 掉到 " + r.rating.toFixed(1) + "。更麻煩的是，還有 " + r.counts.silent + " 個人什麼都沒說就走了——你連他們為什麼走都不知道。去看牆最右邊那欄，那些話本來可以先講給你聽的。",
         en:"The rating slipped, and the silent ones left without a word." };
     if (r.counts.silent >= r.counts.private * 2)
       return { t:"店裡很安靜，但客人一直流失",
@@ -688,26 +1535,67 @@ if (typeof document !== "undefined"){
       en:"Try changing just one condition and run it again." };
   }
 
+  var CHALLENGES = [
+    { id:"rating", name:"守住 4.4 分", how:"月底評分 ≥ 4.4（什麼都不做大概只剩 4.15）",
+      test:function(r){ return r.rating >= 4.4; } },
+    { id:"heard", name:"讓客人先講給你聽", how:"不滿被聽見的比例 ≥ 40%",
+      test:function(r){ return r.heardRate >= 0.40; } },
+    { id:"onestar", name:"一星壓到 7 則以內", how:"整個月的 一星 ≤ 7 則（什麼都不做大概 17 則）",
+      test:function(r){ return r.counts.onestar <= 7; } },
+    { id:"both", name:"賺錢又留客", how:"淨額 > 0 且回頭客 ≥ 60%",
+      test:function(r){ return r.net > 0 && r.returnRate >= 0.60; } }
+  ];
+  var challengesDone = {};
+  function renderChallenges(){
+    $("challengeList").innerHTML = CHALLENGES.map(function(ch){
+      return '<div class="challenge' + (challengesDone[ch.id] ? " done" : "") + '">'
+        + '<div class="done-stamp">達成</div><b>' + ch.name + '</b>'
+        + '<span class="how">' + ch.how + "</span></div>";
+    }).join("");
+  }
+
   function drawTrend(trend){
     var cv = $("trend"), ctx = cv.getContext("2d");
-    var W = cv.width, H = cv.height, pad = 46;
+    var W = cv.width, H = cv.height, pad = 52;
     ctx.clearRect(0, 0, W, H);
     var lo = Math.min.apply(null, trend.concat([4.6])) - 0.15;
     var hi = Math.max.apply(null, trend.concat([4.6])) + 0.15;
-    function X(i){ return pad + (W - pad*1.4) * i / (trend.length - 1); }
-    function Y(v){ return H - 34 - (H - 70) * (v - lo) / (hi - lo); }
-    ctx.strokeStyle = "#d8c8a4"; ctx.lineWidth = 1;
-    ctx.beginPath(); ctx.moveTo(pad, Y(4.6)); ctx.lineTo(W - pad*0.4, Y(4.6)); ctx.stroke();
-    ctx.fillStyle = "#6f5d4a"; ctx.font = "22px Georgia";
-    ctx.fillText("4.6", 4, Y(4.6) + 7);
-    ctx.fillText(trend[trend.length-1].toFixed(1), 4, Y(trend[trend.length-1]) + 7);
-    ctx.fillText("第1天", pad, H - 8);
-    ctx.fillText("第30天", W - pad*0.4 - 62, H - 8);
-    ctx.strokeStyle = "#b23a2a"; ctx.lineWidth = 3.5; ctx.beginPath();
-    trend.forEach(function(v, i){ i ? ctx.lineTo(X(i), Y(v)) : ctx.moveTo(X(i), Y(v)); });
+    function X(i){ return pad + (W - pad * 1.4) * i / (trend.length - 1); }
+    function Y(v){ return H - 38 - (H - 76) * (v - lo) / (hi - lo); }
+    // 基準線 4.6（虛線，像鉛筆畫的）
+    ctx.strokeStyle = "#c9b586"; ctx.lineWidth = 1.5; ctx.setLineDash([7, 6]);
+    ctx.beginPath(); ctx.moveTo(pad, Y(4.6)); ctx.lineTo(W - pad * 0.4, Y(4.6)); ctx.stroke();
+    // 月中決定那天
+    ctx.strokeStyle = "#8a7a5f";
+    ctx.beginPath(); ctx.moveTo(X(15), 18); ctx.lineTo(X(15), H - 38); ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.fillStyle = "#6f5d4a"; ctx.font = "21px Georgia";
+    ctx.fillText("4.6", 6, Y(4.6) + 7);
+    ctx.fillText(trend[trend.length - 1].toFixed(1), 6, Y(trend[trend.length - 1]) + 7);
+    ctx.fillText("第1天", pad, H - 10);
+    ctx.fillText("月中決定", X(15) - 42, 16 + 2);
+    ctx.fillText("第30天", W - pad * 0.4 - 66, H - 10);
+    // 紅筆手繪感：線段之間加一點點抖動
+    ctx.strokeStyle = "#b23a2a"; ctx.lineWidth = 3.5; ctx.lineJoin = "round";
+    ctx.beginPath();
+    trend.forEach(function(v, i){
+      var x = X(i), y = Y(v) + Math.sin(i * 2.7) * 1.6;
+      if (i === 0) ctx.moveTo(x, y);
+      else {
+        var px = X(i - 1), py = Y(trend[i - 1]) + Math.sin((i - 1) * 2.7) * 1.6;
+        ctx.quadraticCurveTo(px, py, (px + x) / 2, (py + y) / 2);
+      }
+    });
+    ctx.lineTo(X(trend.length - 1), Y(trend[trend.length - 1]));
     ctx.stroke();
     ctx.fillStyle = "#b23a2a";
-    ctx.beginPath(); ctx.arc(X(trend.length-1), Y(trend[trend.length-1]), 6, 0, 7); ctx.fill();
+    ctx.beginPath(); ctx.arc(X(trend.length - 1), Y(trend[trend.length - 1]), 6, 0, 7); ctx.fill();
+  }
+
+  function money(n){ return "NT$" + Math.round(n).toLocaleString(); }
+  function sline(label, value, cls){
+    return '<div class="sline ' + (cls || "") + '"><span>' + label
+      + '</span><span class="dots"></span><span class="v">' + value + "</span></div>";
   }
 
   function showResult(r){
@@ -715,29 +1603,51 @@ if (typeof document !== "undefined"){
     $("verdictTitle").textContent = "月底結算：" + v.t;
     $("verdictText").textContent = v.x;
     $("verdictEn").textContent = v.en;
-    $("sRating").textContent = r.rating.toFixed(1);
-    $("sReturn").textContent = Math.round(r.returnRate * 100) + "%";
-    $("sLost").textContent = r.lost + " 人";
-    $("sHeard").textContent = Math.round(r.heardRate * 100) + "%";
+    $("stampRating").textContent = r.rating.toFixed(1);
+    $("settleLines").innerHTML =
+        sline("Google 評分（開店時 4.6）", r.rating.toFixed(1) + " 分")
+      + sline("願意再來的客人", Math.round(r.returnRate * 100) + "%")
+      + sline("遇到問題後流失", r.lost + " 人")
+      + sline("不滿有被聽見", Math.round(r.heardRate * 100) + "%")
+      + sline("私下反映 / 默默離開 / 一星",
+              r.counts.private + " / " + r.counts.silent + " / " + r.counts.onestar)
+      + "<hr>"
+      + sline("本月營收（120 位客人）", money(r.revenue))
+      + sline("店租水電食材", "−" + money(FIXED_COST))
+      + sline("月中決定花費（" + (r.choice ? r.choice.label : "無") + "）",
+              r.eventCost ? "−" + money(r.eventCost) : money(0))
+      + sline("本月淨額", (r.net < 0 ? "−" : "") + money(Math.abs(r.net)), "total")
+      + sline("本月事件", r.autoEvent.label + "、" + r.decision.title);
+    // 重播印出動畫
+    var receipt = $("settleReceipt");
+    receipt.style.animation = "none";
+    void receipt.offsetWidth;
+    receipt.style.animation = "";
+
     var max = Math.max(r.counts.private, r.counts.silent, r.counts.onestar, 1);
     [["barPrivate","vPrivate",r.counts.private],["barSilent","vSilent",r.counts.silent],
      ["barOneStar","vOneStar",r.counts.onestar]].forEach(function(row){
       $(row[1]).textContent = row[2];
       $(row[0]).style.width = "0";
-      requestAnimationFrame(function(){ $(row[0]).style.width = (row[2]/max*100) + "%"; });
+      requestAnimationFrame(function(){ $(row[0]).style.width = (row[2] / max * 100) + "%"; });
     });
     drawTrend(r.trend);
+
+    CHALLENGES.forEach(function(ch){ if (ch.test(r)) challengesDone[ch.id] = true; });
+    renderChallenges();
+
     if (history.length >= 2){
       $("compareWrap").classList.remove("hidden");
       var html = "<tr><th>第幾輪</th><th>管道</th><th>回覆</th><th>態度</th><th>怕尷尬</th>"
-               + "<th>私下反映</th><th>默默離開</th><th>一星</th><th>評分</th><th>回頭客</th></tr>";
+               + "<th>月中決定</th><th>私下反映</th><th>默默離開</th><th>一星</th><th>評分</th><th>回頭客</th><th>淨額</th></tr>";
       history.forEach(function(h, i){
         var p = h.params;
-        html += "<tr><td>第 " + (i+1) + " 輪</td><td>" + Math.round(p.channel*100) + "</td><td>"
-          + Math.round(p.reply*100) + "</td><td>" + Math.round(p.attitude*100) + "</td><td>"
-          + Math.round(p.embarrass*100) + "</td><td>" + h.counts.private + "</td><td>"
-          + h.counts.silent + "</td><td>" + h.counts.onestar + "</td><td>" + h.rating.toFixed(1)
-          + "</td><td>" + Math.round(h.returnRate*100) + "%</td></tr>";
+        html += "<tr><td>第 " + (i + 1) + " 輪</td><td>" + Math.round(p.channel * 100) + "</td><td>"
+          + Math.round(p.reply * 100) + "</td><td>" + Math.round(p.attitude * 100) + "</td><td>"
+          + Math.round(p.embarrass * 100) + "</td><td>" + (h.choice ? h.choice.label : "—") + "</td><td>"
+          + h.counts.private + "</td><td>" + h.counts.silent + "</td><td>" + h.counts.onestar + "</td><td>"
+          + h.rating.toFixed(1) + "</td><td>" + Math.round(h.returnRate * 100) + "%</td><td>"
+          + money(h.net) + "</td></tr>";
       });
       $("compareTable").innerHTML = html;
     }
@@ -745,9 +1655,27 @@ if (typeof document !== "undefined"){
     $("result").scrollIntoView({ behavior:"smooth", block:"start" });
   }
 
+  /* ---------- 小測驗 ---------- */
+  document.querySelectorAll(".quiz-card").forEach(function(card){
+    var opts = card.querySelectorAll(".quiz-opts button");
+    opts.forEach(function(btn){
+      btn.addEventListener("click", function(){
+        opts.forEach(function(b){
+          b.classList.remove("right", "wrong");
+          if (b.dataset.right === "1") b.classList.add("right");
+        });
+        if (btn.dataset.right !== "1") btn.classList.add("wrong");
+        card.querySelector(".quiz-fb").style.display = "block";
+        sfx(btn.dataset.right === "1" ? "bell" : "paper");
+      });
+    });
+  });
+
   syncOutputs();
   drawStars(START_RATING);
-}
+  buildCalendar();
+  renderChallenges();
+})();
 </script>
 </body>
 </html>
